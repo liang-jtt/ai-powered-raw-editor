@@ -1,4 +1,5 @@
 import path from "node:path";
+import { validatePromptSelection } from "./prompt-selection.js";
 import {
   PREVIEW_SETTINGS,
   DEFAULT_VISION_MODEL,
@@ -80,6 +81,8 @@ export async function generateMultiPP3FromRawImage({
   keepPreview = false,
   prompt,
   preset = "default",
+  promptVersion = "v1",
+  referenceId,
   sections = DEFAULT_EDITABLE_SECTIONS,
   previewQuality = PREVIEW_SETTINGS.quality,
   previewFormat = "jpeg",
@@ -95,6 +98,7 @@ export async function generateMultiPP3FromRawImage({
   tiffCompression?: TiffCompression;
   bitDepth?: BitDepth;
 }): Promise<MultiGenerationResult> {
+  validatePromptSelection({ preset, promptVersion, prompt, referenceId });
   const extension = inputPath.slice(inputPath.lastIndexOf("."));
   const previewExtension = previewFormat === "png" ? "png" : "jpg";
   const previewPath = path.join(
@@ -149,6 +153,8 @@ export async function generateMultiPP3FromRawImage({
       outputQuality,
       tiffCompression,
       bitDepth,
+      promptVersion,
+      referenceId,
     );
   } catch (error: unknown) {
     if (error instanceof Error) {
@@ -184,11 +190,14 @@ export async function generatePP3FromRawImage({
   keepPreview = false,
   prompt,
   preset = "default",
+  promptVersion = "v1",
+  referenceId,
   sections = DEFAULT_EDITABLE_SECTIONS,
   previewQuality = PREVIEW_SETTINGS.quality,
   previewFormat = "jpeg",
   maxRetries = 2,
 }: P3GenerationParameters): Promise<string> {
+  validatePromptSelection({ preset, promptVersion, prompt, referenceId });
   const extension = inputPath.slice(inputPath.lastIndexOf("."));
   const previewExtension = previewFormat === "png" ? "png" : "jpg";
   const previewPath = path.join(
@@ -220,6 +229,8 @@ export async function generatePP3FromRawImage({
       visionModel,
       prompt,
       preset,
+      promptVersion,
+      referenceId,
       maxRetries,
       verbose,
     });

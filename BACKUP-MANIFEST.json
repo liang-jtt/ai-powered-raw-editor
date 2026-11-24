@@ -1,376 +1,16 @@
 {
-  "capturedAt": "2026-11-07T16:10:48.920Z",
-  "repository": "liang-jtt/art",
+  "capturedAt": "2026-11-24T17:54:47.756851+00:00",
+  "repository": "liang-jtt/ai-powered-raw-editor",
   "files": [
-    {
-      "path": "art-main/.github/workflows/npm-publish.yml",
-      "bytes": 1025,
-      "sha256": "7810bb6925b97dd5ff0484b83bf34d52b1cf182bec36323b1ea5e7fd582c1f96"
-    },
-    {
-      "path": "art-main/.gitignore",
-      "bytes": 409,
-      "sha256": "80519e18767616caefb50f84db218eef332d9204153180d6db0baf29b5c96888"
-    },
-    {
-      "path": "art-main/.husky/pre-commit",
-      "bytes": 12,
-      "sha256": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03"
-    },
-    {
-      "path": "art-main/.npmignore",
-      "bytes": 129,
-      "sha256": "aaae504e89667643a76f2454bc878f8724c66b67c3bcf549f67b08de35f4e15f"
-    },
-    {
-      "path": "art-main/.pnpmrc",
-      "bytes": 36,
-      "sha256": "b0eefed034e457115344c766c53493fe36d5ae2b050861e966967982e261e6b2"
-    },
-    {
-      "path": "art-main/.prettierrc",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "art-main/ai-pp3.config.example.json",
-      "bytes": 103,
-      "sha256": "7646456ec1e4aafffbfa9087352273cd6a8e8ca250c11cd7a3fb776485a92e74"
-    },
-    {
-      "path": "art-main/docs/locallab-implementation.md",
-      "bytes": 1497,
-      "sha256": "c2c82aceb1474fa78e8afc31a656e9741cd3531203eff58028e416f7e8a51fab"
-    },
-    {
-      "path": "art-main/docs/locallab.md",
-      "bytes": 8098,
-      "sha256": "a51e8ebb244f48a23a1f81c45b883970c97273ea7d71dd26cd0f3fd2980dda1d"
-    },
-    {
-      "path": "art-main/docs/superpowers/plans/2026-11-06-viewer.md",
-      "bytes": 1039,
-      "sha256": "6d996d3805ae99750989a9e53ea37c8f5632076dd0880fff8ded2603715c205e"
-    },
-    {
-      "path": "art-main/docs/viewer.md",
-      "bytes": 6141,
-      "sha256": "887ba5f2558a4413e7c21ecb3455325478cdc715ab0e6bcfa3248b28756ff985"
-    },
-    {
-      "path": "art-main/eslint.config.js",
-      "bytes": 3165,
-      "sha256": "b9bacf78f2c3d968cc18ae7c0691baa113006986d12b537330f5fd72c33aed91"
-    },
-    {
-      "path": "art-main/faq.md",
-      "bytes": 5261,
-      "sha256": "7d36b4eecc397049795c1c1997002b6f0a531fe6fa2b8c7c194331a93b05b4ce"
-    },
-    {
-      "path": "art-main/faq.zh-CN.md",
-      "bytes": 4823,
-      "sha256": "31520e9e3055b1b78552f5f39ec2a8fdb4f0df885a91605b1de06a502f83fc2f"
-    },
-    {
-      "path": "art-main/HISTOGRAM_FEATURE.md",
-      "bytes": 5381,
-      "sha256": "adc17c8630865670463729ba9d06d2b86b4793f5779022805b61c120e5530f92"
-    },
-    {
-      "path": "art-main/IMPLEMENTATION_SUMMARY.md",
-      "bytes": 5465,
-      "sha256": "9f14811b6c396abc5ffdaf9f2f97586b6cd36a2723075ff676067928676988e1"
-    },
-    {
-      "path": "art-main/LICENSE",
-      "bytes": 18091,
-      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
-    },
-    {
-      "path": "art-main/lint-staged.config.js",
-      "bytes": 129,
-      "sha256": "479c474becd2000dc48be42893cdfc27bdbbeb7928e68c106afa5b172ee7d9ee"
-    },
-    {
-      "path": "art-main/package.json",
-      "bytes": 3299,
-      "sha256": "c86b4e08e7ac38a64a8fd4aec527bf802328b0fcd21250efbda2162e1f6d68aa"
-    },
-    {
-      "path": "art-main/pnpm-lock.yaml",
-      "bytes": 188622,
-      "sha256": "d6f2330190054c32eb35c58bfa72d4d00b2215e46b78329e85571d147588e3cf"
-    },
-    {
-      "path": "art-main/pnpm-workspace.yaml",
-      "bytes": 65,
-      "sha256": "e582c9025907b4da1c87392c6795f9d388f21ef1457bef3c9e02afd0c5dc4adb"
-    },
-    {
-      "path": "art-main/README.md",
-      "bytes": 7591,
-      "sha256": "183601655b565fc8c5054815764969aa06ade5e9426c89c803b78a5ad4c33f75"
-    },
-    {
-      "path": "art-main/README.zh-CN.md",
-      "bytes": 6147,
-      "sha256": "06ebf35b5b59e2201706d13eb6e970cf079e6e89957ce0cbf27fdbf2c1a1c71d"
-    },
-    {
-      "path": "art-main/scripts/catalog-photo-results.mjs",
-      "bytes": 4474,
-      "sha256": "0c00960f25ad96dc3c79b960321969d08cfd3f6b569e403783c3338f25e9490f"
-    },
-    {
-      "path": "art-main/src/agent.ts",
-      "bytes": 6021,
-      "sha256": "cecd6c8d7cffe055497ca33f6b48d8be2cd93465a0d23da5e0bbc5ee174bdc60"
-    },
-    {
-      "path": "art-main/src/ai-generation/ai-processor.ts",
-      "bytes": 15816,
-      "sha256": "fb1c46fae9a84fafb74de3ac423627dd4ebd1a19dcbf7e8fa69acf9543d6d0db"
-    },
-    {
-      "path": "art-main/src/ai-generation/generation-helpers.ts",
-      "bytes": 8836,
-      "sha256": "d49c049a53083041791f9dfbf01a3a5b1326afde02d23398a1dcf72bf115d2e2"
-    },
-    {
-      "path": "art-main/src/bin.ts",
-      "bytes": 14854,
-      "sha256": "3ca9420e437896fc230c08d979250e28e2edab07f61f3519228a3d27f5a31b4e"
-    },
-    {
-      "path": "art-main/src/config.ts",
-      "bytes": 837,
-      "sha256": "06f8eaf65b6ae0d31bddeb86e4b058b78ce04822343498c547b1705e772d33f4"
-    },
-    {
-      "path": "art-main/src/constants.ts",
-      "bytes": 584,
-      "sha256": "bca93aafccb32c32ab113c1a331e45208b8dcdd0a18936917d467fa059fa552c"
-    },
-    {
-      "path": "art-main/src/file-operations/file-handlers.ts",
-      "bytes": 3761,
-      "sha256": "a16527e7fbdcd70bb69965495dd8b3045cc8a8bc6a5211e283d6a25544b9c9c1"
-    },
-    {
-      "path": "art-main/src/output-naming.ts",
-      "bytes": 1742,
-      "sha256": "c690e824398383da146165d4d84c07fb0848ce82fc165f96eee69a96dd42bedc"
-    },
-    {
-      "path": "art-main/src/pp3-parser.ts",
-      "bytes": 5556,
-      "sha256": "536036fe2dbc578d8f090c754e07cf8585e6209067319459317dd4caeb526b82"
-    },
-    {
-      "path": "art-main/src/pp3-processing/search-replace.ts",
-      "bytes": 4905,
-      "sha256": "41a3a4d4b0998dc6f03e447083977506e2101ee4c6a4d165b574bfc68e1f62d1"
-    },
-    {
-      "path": "art-main/src/pp3-sections/local-adjustments.ts",
-      "bytes": 11243,
-      "sha256": "1b41debc45325f31be1ddd3148decbd2963aefe6218af432b487c7fa950dad8b"
-    },
-    {
-      "path": "art-main/src/pp3-sections/section-manipulation.ts",
-      "bytes": 5509,
-      "sha256": "ae08980c32b441ea5f8184f13f9dda283cbc4aee3f08cee70241452c2a468f7e"
-    },
-    {
-      "path": "art-main/src/pp3-sections/section-parser.ts",
-      "bytes": 3954,
-      "sha256": "0f29e14e17e7d8e51159ffff799db840998a80ccd80b988e34fc368871142a49"
-    },
-    {
-      "path": "art-main/src/prompts.ts",
-      "bytes": 28082,
-      "sha256": "c5f42682cbccc0ccd7c4e9bf0416822751c19b64420b6c8bf0696f47c19619a5"
-    },
-    {
-      "path": "art-main/src/provider.ts",
-      "bytes": 1762,
-      "sha256": "f9765ab0041fa188012c236a1ab38e80540bba78ecc4b245b5687e3ec583d4c7"
-    },
-    {
-      "path": "art-main/src/providers/openai-compatible.ts",
-      "bytes": 712,
-      "sha256": "81c581fa5468d8430b12eace6830eccddc436e199d580e5a3ba542aa1554f082"
-    },
-    {
-      "path": "art-main/src/raw-therapee-wrap.ts",
-      "bytes": 4442,
-      "sha256": "b74a42e094beb2f77d888b9f6ac8b56444928cdc7fbc164b69c1038069f2ab6d"
-    },
-    {
-      "path": "art-main/src/types.ts",
-      "bytes": 1621,
-      "sha256": "12d6b234f857b6b48ae5c4a46e1e0bd3bcb9449ced09acd59d681599fa758329"
-    },
-    {
-      "path": "art-main/src/utils/ai-provider.ts",
-      "bytes": 922,
-      "sha256": "eccd568b8271114ddb811415e3d1ff49ba5e69b33bae1f8b27f110ca48ccc518"
-    },
-    {
-      "path": "art-main/src/utils/image-processing.ts",
-      "bytes": 17574,
-      "sha256": "08073f377e9d219d60d5c2fd20ad778786c7ab8d6b0398807f5df8e2f62f27fa"
-    },
-    {
-      "path": "art-main/src/utils/validation.ts",
-      "bytes": 1899,
-      "sha256": "e9c6a61e290003f94c2c4eb9a7ecf7dc02859272fb57fe094abe2bd5259ec7cf"
-    },
-    {
-      "path": "art-main/src/viewer/index.ts",
-      "bytes": 6014,
-      "sha256": "1f78173d6330f45448cf34d2bd5aedebadc8efd5bf3ebb3599554a9b48436ab1"
-    },
-    {
-      "path": "art-main/src/__tests__/agent.test.ts",
-      "bytes": 16431,
-      "sha256": "ca1db3c8d207ab348cf75742edd1ba72325f0c7c932fda32c5687f703712d477"
-    },
-    {
-      "path": "art-main/src/__tests__/ai-provider.test.ts",
-      "bytes": 1805,
-      "sha256": "af273d8ec42044bc99fe5f256a704da5989fb61946bb579daa4f2ed56c8adacc"
-    },
-    {
-      "path": "art-main/src/__tests__/bin.test.ts",
-      "bytes": 9670,
-      "sha256": "9b129f3c117a9589f6fdda09383173b1daa35d2b1f0df6f7ebeb7460727de327"
-    },
-    {
-      "path": "art-main/src/__tests__/direct-section-changes.test.ts",
-      "bytes": 5388,
-      "sha256": "0a86a04dda1b1c58659e9ba294a6b70259b64f7f0c86dda702cf2251534c4ae2"
-    },
-    {
-      "path": "art-main/src/__tests__/fuzzy-search-replace.test.ts",
-      "bytes": 6762,
-      "sha256": "98bf90f859af8b441011c6bf5adb2a3d906a535868c83761468f8259dc15b1d0"
-    },
-    {
-      "path": "art-main/src/__tests__/image-processing.test.ts",
-      "bytes": 4468,
-      "sha256": "9b6348baaca2f5380ec6a6d9bea877983b944ca2edc211d048a3a48f4f22802e"
-    },
-    {
-      "path": "art-main/src/__tests__/integration-fuzzy-search.test.ts",
-      "bytes": 4468,
-      "sha256": "0f34fbf72233284de4a53da0edb6fabf4e62b7257eb8a76cc606b0291cb3910b"
-    },
-    {
-      "path": "art-main/src/__tests__/local-adjustments-integration.test.ts",
-      "bytes": 5576,
-      "sha256": "38e8e0bb70ab58af80e6f05ee36f1fd00cc6690583a41df195cc9dba35beae7f"
-    },
-    {
-      "path": "art-main/src/__tests__/local-adjustments.test.ts",
-      "bytes": 7052,
-      "sha256": "3a759f0f91090e67acbf41c7d4d6c39ef1593d77f98f0f1132a0c8a1459741da"
-    },
-    {
-      "path": "art-main/src/__tests__/output-naming.test.ts",
-      "bytes": 1153,
-      "sha256": "70179fd2187ec1d8a085b1b6387c22f0b198ab7a5a1ac2ad54682627468423eb"
-    },
-    {
-      "path": "art-main/src/__tests__/pp3-parser.test.ts",
-      "bytes": 6023,
-      "sha256": "4101a70b77a24bd3fc37f595802224c2d042ff74d14622b69eba4117d91401e5"
-    },
-    {
-      "path": "art-main/src/__tests__/prompts.test.ts",
-      "bytes": 3190,
-      "sha256": "94608df1c46c073ceaf19586a03a21c42180e62be7f668710da7b579ffd77aaa"
-    },
-    {
-      "path": "art-main/src/__tests__/provider.test.ts",
-      "bytes": 3136,
-      "sha256": "7490cc431dabd4e710a7a5b8dabe90aa0244b8a05a298db2224480416ca46094"
-    },
-    {
-      "path": "art-main/src/__tests__/raw-therapee-wrap-windows.test.ts",
-      "bytes": 2009,
-      "sha256": "a23f398fa6de060df73fdfbceaaf7ac04bc67369a5537a2c56fadd9af637d60b"
-    },
-    {
-      "path": "art-main/src/__tests__/raw-therapee-wrap.test.ts",
-      "bytes": 7089,
-      "sha256": "277f1e26797b89136911cd334d192d845853bb624857af9d83afaaccc62fb7af"
-    },
-    {
-      "path": "art-main/src/__tests__/validation.test.ts",
-      "bytes": 6104,
-      "sha256": "0d5188cac0c4d10c8fb78181f0a7362f6e0670ed855067ff04a95ccc53fc7a25"
-    },
-    {
-      "path": "art-main/src/__tests__/viewer-integration.test.ts",
-      "bytes": 3827,
-      "sha256": "2a13c018e9c4423cee05d8ca01ad00328bf09e0b980078aab82a3b81dce2030c"
-    },
-    {
-      "path": "art-main/src/__tests__/viewer.test.ts",
-      "bytes": 2628,
-      "sha256": "624ac0ca82935680da25ceaee0c460bfcc2a73c7902bc1f816a1f330012d0558"
-    },
-    {
-      "path": "art-main/tsconfig.json",
-      "bytes": 333,
-      "sha256": "0ff88b5fd7e11103a8fe96bee9e28a809db7c22afa04a136716d280feb39bb51"
-    },
-    {
-      "path": "color-inspector/.gitignore",
-      "bytes": 26,
-      "sha256": "472f568478bff9056ec56b5c5e8a7ca3d280c651d527321e1eb80892801164be"
-    },
-    {
-      "path": "color-inspector/cli.py",
-      "bytes": 1395,
-      "sha256": "f000a30f3c27759e072ae4954e2fc06d355ce5f1e73b138a2fb1be0692a08dfd"
-    },
-    {
-      "path": "color-inspector/color_inspector/analysis.py",
-      "bytes": 6337,
-      "sha256": "6265e2f0f0a99cf1e691304f57fe5997f0bb2c5d5fce8db36b2d6006854da1cc"
-    },
-    {
-      "path": "color-inspector/color_inspector/__init__.py",
-      "bytes": 176,
-      "sha256": "561192366dc9d6eca93624e947c702a453c6d99380ed193cddf7e19e205fe92a"
-    },
-    {
-      "path": "color-inspector/IMPLEMENTATION.md",
-      "bytes": 2196,
-      "sha256": "65f10371849ae51a6b42b4cc336ed1c5fd665d64baf228452225e0753b06437c"
-    },
-    {
-      "path": "color-inspector/README.md",
-      "bytes": 7888,
-      "sha256": "b7bdb51e9bfce43439c4603eaeb14cdaa8b2644d738d91f25bdba3cf497dc301"
-    },
-    {
-      "path": "color-inspector/requirements.txt",
-      "bytes": 54,
-      "sha256": "b3e20a275114c7e89c9a2fbd7584f9ecbb69ff477189a817cc3fe0279adad157"
-    },
-    {
-      "path": "color-inspector/tests/test_inspector.py",
-      "bytes": 7525,
-      "sha256": "458e8679f89bfe70048cc93542976888da3c4128dbaf89ad8073d6a6c0b6d051"
-    },
     {
       "path": "aesthetic-assessors/.gitignore",
       "bytes": 103,
       "sha256": "5f7b4960c2924c78177c6e1d3fd9aea1089155d78d874587bd17a004f513e6d7"
+    },
+    {
+      "path": "aesthetic-assessors/aesthetic_assessors/__init__.py",
+      "bytes": 169,
+      "sha256": "4272bf59631d3fc7e864f5997cab8eb8ab63b97ce7d68d4ac42926fa33298270"
     },
     {
       "path": "aesthetic-assessors/aesthetic_assessors/configuration.py",
@@ -396,11 +36,6 @@
       "path": "aesthetic-assessors/aesthetic_assessors/protocol.py",
       "bytes": 4070,
       "sha256": "c7306546efb89a5773453278faca7f94e1b97a2f916ad83f8b610d565c10dcb7"
-    },
-    {
-      "path": "aesthetic-assessors/aesthetic_assessors/__init__.py",
-      "bytes": 169,
-      "sha256": "4272bf59631d3fc7e864f5997cab8eb8ab63b97ce7d68d4ac42926fa33298270"
     },
     {
       "path": "aesthetic-assessors/hpsv3/cli.py",
@@ -466,6 +101,446 @@
       "path": "aesthetic-assessors/VERIFICATION.md",
       "bytes": 3626,
       "sha256": "5414108b3c705eb694b383dc9d57749b797185abc5460c9c7a708abf26edf66d"
+    },
+    {
+      "path": "agent3-kb-guided-mode.md",
+      "bytes": 5081,
+      "sha256": "b9e0f121d944b1caf9d11ac3ddde9ac7b931803f3283c129825eb51bb7b4cbfa"
+    },
+    {
+      "path": "art-main/.github/workflows/npm-publish.yml",
+      "bytes": 1025,
+      "sha256": "7810bb6925b97dd5ff0484b83bf34d52b1cf182bec36323b1ea5e7fd582c1f96"
+    },
+    {
+      "path": "art-main/.gitignore",
+      "bytes": 409,
+      "sha256": "80519e18767616caefb50f84db218eef332d9204153180d6db0baf29b5c96888"
+    },
+    {
+      "path": "art-main/.husky/pre-commit",
+      "bytes": 12,
+      "sha256": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03"
+    },
+    {
+      "path": "art-main/.npmignore",
+      "bytes": 129,
+      "sha256": "aaae504e89667643a76f2454bc878f8724c66b67c3bcf549f67b08de35f4e15f"
+    },
+    {
+      "path": "art-main/.pnpmrc",
+      "bytes": 36,
+      "sha256": "b0eefed034e457115344c766c53493fe36d5ae2b050861e966967982e261e6b2"
+    },
+    {
+      "path": "art-main/.prettierrc",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art-main/ai-pp3.config.example.json",
+      "bytes": 103,
+      "sha256": "7646456ec1e4aafffbfa9087352273cd6a8e8ca250c11cd7a3fb776485a92e74"
+    },
+    {
+      "path": "art-main/docs/locallab-implementation.md",
+      "bytes": 1497,
+      "sha256": "c2c82aceb1474fa78e8afc31a656e9741cd3531203eff58028e416f7e8a51fab"
+    },
+    {
+      "path": "art-main/docs/locallab.md",
+      "bytes": 8098,
+      "sha256": "a51e8ebb244f48a23a1f81c45b883970c97273ea7d71dd26cd0f3fd2980dda1d"
+    },
+    {
+      "path": "art-main/docs/pp3-tool-coverage.md",
+      "bytes": 4112,
+      "sha256": "a6eec4aacc2c3b512ee9a7c59e992ae63389d31ccaa2c8319920581a4a407e1a"
+    },
+    {
+      "path": "art-main/docs/prompt-versions.md",
+      "bytes": 4272,
+      "sha256": "9a11165087b4e211345e453c074e54b2a4f78ab5f9870a8773f7dfb27e0e86a1"
+    },
+    {
+      "path": "art-main/docs/superpowers/plans/2026-11-06-viewer.md",
+      "bytes": 1039,
+      "sha256": "6d996d3805ae99750989a9e53ea37c8f5632076dd0880fff8ded2603715c205e"
+    },
+    {
+      "path": "art-main/docs/superpowers/plans/2026-11-08-prompt-v2.md",
+      "bytes": 3162,
+      "sha256": "3a7db77f912bf5d3981684158fed56160cc817b9e45e315bd937171aa7463d74"
+    },
+    {
+      "path": "art-main/docs/superpowers/plans/2026-11-13-v2-standardize-clear.md",
+      "bytes": 2801,
+      "sha256": "aa2612c8a0e365e33bcf747cdb45ae28f2270f569eb2f4e4f012a2173c40e153"
+    },
+    {
+      "path": "art-main/docs/viewer.md",
+      "bytes": 6141,
+      "sha256": "887ba5f2558a4413e7c21ecb3455325478cdc715ab0e6bcfa3248b28756ff985"
+    },
+    {
+      "path": "art-main/eslint.config.js",
+      "bytes": 3165,
+      "sha256": "b9bacf78f2c3d968cc18ae7c0691baa113006986d12b537330f5fd72c33aed91"
+    },
+    {
+      "path": "art-main/faq.md",
+      "bytes": 5261,
+      "sha256": "7d36b4eecc397049795c1c1997002b6f0a531fe6fa2b8c7c194331a93b05b4ce"
+    },
+    {
+      "path": "art-main/faq.zh-CN.md",
+      "bytes": 4823,
+      "sha256": "31520e9e3055b1b78552f5f39ec2a8fdb4f0df885a91605b1de06a502f83fc2f"
+    },
+    {
+      "path": "art-main/HISTOGRAM_FEATURE.md",
+      "bytes": 5381,
+      "sha256": "adc17c8630865670463729ba9d06d2b86b4793f5779022805b61c120e5530f92"
+    },
+    {
+      "path": "art-main/IMPLEMENTATION_SUMMARY.md",
+      "bytes": 5465,
+      "sha256": "9f14811b6c396abc5ffdaf9f2f97586b6cd36a2723075ff676067928676988e1"
+    },
+    {
+      "path": "art-main/knowledge/darkroom-finish/catalog.json",
+      "bytes": 971752,
+      "sha256": "21beb57c22c39423b99c4249157b601a4e1d045d755b6775ce948aa7eb467634"
+    },
+    {
+      "path": "art-main/knowledge/darkroom-finish/LICENSE",
+      "bytes": 1085,
+      "sha256": "3353b71de97dff47128ca6b0dc2cb96ca91ef12615c885cb82b5c3cf27981473"
+    },
+    {
+      "path": "art-main/LICENSE",
+      "bytes": 18091,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    {
+      "path": "art-main/lint-staged.config.js",
+      "bytes": 129,
+      "sha256": "479c474becd2000dc48be42893cdfc27bdbbeb7928e68c106afa5b172ee7d9ee"
+    },
+    {
+      "path": "art-main/package.json",
+      "bytes": 3332,
+      "sha256": "5d21e63150187845aab1e3cfc2c8fd4750f6b1fef5f323a9bf3381ce9cb56039"
+    },
+    {
+      "path": "art-main/pnpm-lock.yaml",
+      "bytes": 188622,
+      "sha256": "d6f2330190054c32eb35c58bfa72d4d00b2215e46b78329e85571d147588e3cf"
+    },
+    {
+      "path": "art-main/pnpm-workspace.yaml",
+      "bytes": 65,
+      "sha256": "e582c9025907b4da1c87392c6795f9d388f21ef1457bef3c9e02afd0c5dc4adb"
+    },
+    {
+      "path": "art-main/README.md",
+      "bytes": 7591,
+      "sha256": "183601655b565fc8c5054815764969aa06ade5e9426c89c803b78a5ad4c33f75"
+    },
+    {
+      "path": "art-main/README.zh-CN.md",
+      "bytes": 6147,
+      "sha256": "06ebf35b5b59e2201706d13eb6e970cf079e6e89957ce0cbf27fdbf2c1a1c71d"
+    },
+    {
+      "path": "art-main/scripts/catalog-photo-results.mjs",
+      "bytes": 4474,
+      "sha256": "0c00960f25ad96dc3c79b960321969d08cfd3f6b569e403783c3338f25e9490f"
+    },
+    {
+      "path": "art-main/src/__tests__/agent.test.ts",
+      "bytes": 16456,
+      "sha256": "674a9885aa7df06e1624f6dde3d6cd78153710fed0ac02f1c7732e8c314236d4"
+    },
+    {
+      "path": "art-main/src/__tests__/ai-provider.test.ts",
+      "bytes": 1805,
+      "sha256": "af273d8ec42044bc99fe5f256a704da5989fb61946bb579daa4f2ed56c8adacc"
+    },
+    {
+      "path": "art-main/src/__tests__/bin.test.ts",
+      "bytes": 11580,
+      "sha256": "32d2b8573dafd8e401b311065ef594ff2a00f639620ba1fdafe543432fe09242"
+    },
+    {
+      "path": "art-main/src/__tests__/direct-section-changes.test.ts",
+      "bytes": 5388,
+      "sha256": "0a86a04dda1b1c58659e9ba294a6b70259b64f7f0c86dda702cf2251534c4ae2"
+    },
+    {
+      "path": "art-main/src/__tests__/fuzzy-search-replace.test.ts",
+      "bytes": 6762,
+      "sha256": "98bf90f859af8b441011c6bf5adb2a3d906a535868c83761468f8259dc15b1d0"
+    },
+    {
+      "path": "art-main/src/__tests__/image-processing.test.ts",
+      "bytes": 4468,
+      "sha256": "9b6348baaca2f5380ec6a6d9bea877983b944ca2edc211d048a3a48f4f22802e"
+    },
+    {
+      "path": "art-main/src/__tests__/integration-fuzzy-search.test.ts",
+      "bytes": 4468,
+      "sha256": "0f34fbf72233284de4a53da0edb6fabf4e62b7257eb8a76cc606b0291cb3910b"
+    },
+    {
+      "path": "art-main/src/__tests__/local-adjustments-integration.test.ts",
+      "bytes": 5576,
+      "sha256": "38e8e0bb70ab58af80e6f05ee36f1fd00cc6690583a41df195cc9dba35beae7f"
+    },
+    {
+      "path": "art-main/src/__tests__/local-adjustments.test.ts",
+      "bytes": 7068,
+      "sha256": "0d3c93b5c2cee7753a0b8d5bb4483ee1f294547da65a89352c2b081fc02700df"
+    },
+    {
+      "path": "art-main/src/__tests__/output-naming.test.ts",
+      "bytes": 1511,
+      "sha256": "de1e1f94debdcbad485609ae0f9f09c9e1baca70a6bd976d8462456a429346f3"
+    },
+    {
+      "path": "art-main/src/__tests__/pp3-parser.test.ts",
+      "bytes": 6023,
+      "sha256": "4101a70b77a24bd3fc37f595802224c2d042ff74d14622b69eba4117d91401e5"
+    },
+    {
+      "path": "art-main/src/__tests__/prompt-selection.test.ts",
+      "bytes": 2680,
+      "sha256": "cf2081bfb451a696ee13c5f51012a37fd5618099c560f692cb720f58645f0b42"
+    },
+    {
+      "path": "art-main/src/__tests__/prompt-version-propagation.test.ts",
+      "bytes": 2221,
+      "sha256": "8ecc82600475f5f0054544d8afc8d4eb1596372447ebec9b3aff8bdc6f1ffdf7"
+    },
+    {
+      "path": "art-main/src/__tests__/prompts.test.ts",
+      "bytes": 3969,
+      "sha256": "a28cffcf72d2318a0641182bdaf2b3f79f08a9bf81aee31d4acfbc82eec9d8d5"
+    },
+    {
+      "path": "art-main/src/__tests__/provider.test.ts",
+      "bytes": 3723,
+      "sha256": "03cb9da6b4707822bff89d0d6384ee3e4f15933ee2d762a03ed136a83c06c703"
+    },
+    {
+      "path": "art-main/src/__tests__/raw-therapee-wrap-windows.test.ts",
+      "bytes": 2009,
+      "sha256": "a23f398fa6de060df73fdfbceaaf7ac04bc67369a5537a2c56fadd9af637d60b"
+    },
+    {
+      "path": "art-main/src/__tests__/raw-therapee-wrap.test.ts",
+      "bytes": 7089,
+      "sha256": "277f1e26797b89136911cd334d192d845853bb624857af9d83afaaccc62fb7af"
+    },
+    {
+      "path": "art-main/src/__tests__/review-run.test.ts",
+      "bytes": 3483,
+      "sha256": "9590761b801da7c72fa8136a1af68b66448bfac8d33fee5027933c546c421af0"
+    },
+    {
+      "path": "art-main/src/__tests__/validation.test.ts",
+      "bytes": 6104,
+      "sha256": "0d5188cac0c4d10c8fb78181f0a7362f6e0670ed855067ff04a95ccc53fc7a25"
+    },
+    {
+      "path": "art-main/src/__tests__/viewer-integration.test.ts",
+      "bytes": 4477,
+      "sha256": "5fde963c0d459a5df50e48a0253d23559c8a318dddb431ac0b87d9d19a55fd67"
+    },
+    {
+      "path": "art-main/src/__tests__/viewer.test.ts",
+      "bytes": 2628,
+      "sha256": "624ac0ca82935680da25ceaee0c460bfcc2a73c7902bc1f816a1f330012d0558"
+    },
+    {
+      "path": "art-main/src/agent.ts",
+      "bytes": 6395,
+      "sha256": "0eea18f22ccf94cd23b16e2ea2105789f84e0cf331d6cf86c9a1ac397e6b312c"
+    },
+    {
+      "path": "art-main/src/ai-generation/ai-processor.ts",
+      "bytes": 16026,
+      "sha256": "c446661338599e2a0e151ee8b9a7ae24fa146f79d0054cde37f87e79295c30c8"
+    },
+    {
+      "path": "art-main/src/ai-generation/generation-helpers.ts",
+      "bytes": 9417,
+      "sha256": "317538828fbca4b2813ed41faf484266b58518dc5d714eccdc78919bc47f770a"
+    },
+    {
+      "path": "art-main/src/ai-generation/review-run.ts",
+      "bytes": 10062,
+      "sha256": "2e4e2ff91a08130480821a312f41b7cf612fab0c7f7f225b6d609d3565597cb5"
+    },
+    {
+      "path": "art-main/src/bin.ts",
+      "bytes": 18400,
+      "sha256": "181b720dac27cba36c5664b6371904cc320baeac532f169e7a6de6b75aa7e7fb"
+    },
+    {
+      "path": "art-main/src/config.ts",
+      "bytes": 837,
+      "sha256": "06f8eaf65b6ae0d31bddeb86e4b058b78ce04822343498c547b1705e772d33f4"
+    },
+    {
+      "path": "art-main/src/constants.ts",
+      "bytes": 494,
+      "sha256": "f7b32896435323b30f0515f417c5d9f2563f65553ea655ae229d295ac37b0e06"
+    },
+    {
+      "path": "art-main/src/file-operations/file-handlers.ts",
+      "bytes": 3761,
+      "sha256": "a16527e7fbdcd70bb69965495dd8b3045cc8a8bc6a5211e283d6a25544b9c9c1"
+    },
+    {
+      "path": "art-main/src/output-naming.ts",
+      "bytes": 1823,
+      "sha256": "1fc048a8b2e29f56da3ff882a2a7f30e03d44b800ce88ac7ef6fbb5643d5c935"
+    },
+    {
+      "path": "art-main/src/pp3-parser.ts",
+      "bytes": 5556,
+      "sha256": "536036fe2dbc578d8f090c754e07cf8585e6209067319459317dd4caeb526b82"
+    },
+    {
+      "path": "art-main/src/pp3-processing/search-replace.ts",
+      "bytes": 4905,
+      "sha256": "41a3a4d4b0998dc6f03e447083977506e2101ee4c6a4d165b574bfc68e1f62d1"
+    },
+    {
+      "path": "art-main/src/pp3-sections/local-adjustments.ts",
+      "bytes": 11243,
+      "sha256": "1b41debc45325f31be1ddd3148decbd2963aefe6218af432b487c7fa950dad8b"
+    },
+    {
+      "path": "art-main/src/pp3-sections/section-manipulation.ts",
+      "bytes": 5509,
+      "sha256": "ae08980c32b441ea5f8184f13f9dda283cbc4aee3f08cee70241452c2a468f7e"
+    },
+    {
+      "path": "art-main/src/pp3-sections/section-parser.ts",
+      "bytes": 3954,
+      "sha256": "0f29e14e17e7d8e51159ffff799db840998a80ccd80b988e34fc368871142a49"
+    },
+    {
+      "path": "art-main/src/prompt-selection.ts",
+      "bytes": 1430,
+      "sha256": "5750982f376c25da25a407f1a61b05d61211b02f6bcd808bcb6a9dce88b1ebc1"
+    },
+    {
+      "path": "art-main/src/prompts-v2.ts",
+      "bytes": 10140,
+      "sha256": "ab8bbd8ba9d5dbb6723966e6ae01c1e36683dc410fc75db3d6ffce4a8d8cc6b5"
+    },
+    {
+      "path": "art-main/src/prompts.ts",
+      "bytes": 33190,
+      "sha256": "eddd3f8dd7a0612ab6a565b539f9b81c8e04a9f6a084acfd11471042479334ba"
+    },
+    {
+      "path": "art-main/src/provider.ts",
+      "bytes": 1880,
+      "sha256": "824dde549e71397e25250aa810ea5d7ea355d50457419784624ec15cb3c4fbf8"
+    },
+    {
+      "path": "art-main/src/providers/deepseek.ts",
+      "bytes": 808,
+      "sha256": "8fdd7c1aeab096c7bf5e685fbb1869c1c68f74f93c63447f6c1ce9c67f24423b"
+    },
+    {
+      "path": "art-main/src/providers/openai-compatible.ts",
+      "bytes": 712,
+      "sha256": "81c581fa5468d8430b12eace6830eccddc436e199d580e5a3ba542aa1554f082"
+    },
+    {
+      "path": "art-main/src/raw-therapee-wrap.ts",
+      "bytes": 4442,
+      "sha256": "b74a42e094beb2f77d888b9f6ac8b56444928cdc7fbc164b69c1038069f2ab6d"
+    },
+    {
+      "path": "art-main/src/types.ts",
+      "bytes": 1769,
+      "sha256": "e9741ed08adcdd98e6033debcd9886c356ee5102c10aaba031180018b7e19fbc"
+    },
+    {
+      "path": "art-main/src/utils/ai-provider.ts",
+      "bytes": 922,
+      "sha256": "eccd568b8271114ddb811415e3d1ff49ba5e69b33bae1f8b27f110ca48ccc518"
+    },
+    {
+      "path": "art-main/src/utils/image-processing.ts",
+      "bytes": 17574,
+      "sha256": "08073f377e9d219d60d5c2fd20ad778786c7ab8d6b0398807f5df8e2f62f27fa"
+    },
+    {
+      "path": "art-main/src/utils/validation.ts",
+      "bytes": 1899,
+      "sha256": "e9c6a61e290003f94c2c4eb9a7ecf7dc02859272fb57fe094abe2bd5259ec7cf"
+    },
+    {
+      "path": "art-main/src/viewer/index.ts",
+      "bytes": 6371,
+      "sha256": "40464f316e8e0867904e6891d67f0fbd4814a6d9366a898e500d99ec063d5d17"
+    },
+    {
+      "path": "art-main/tsconfig.json",
+      "bytes": 333,
+      "sha256": "0ff88b5fd7e11103a8fe96bee9e28a809db7c22afa04a136716d280feb39bb51"
+    },
+    {
+      "path": "color-inspector/.gitignore",
+      "bytes": 26,
+      "sha256": "472f568478bff9056ec56b5c5e8a7ca3d280c651d527321e1eb80892801164be"
+    },
+    {
+      "path": "color-inspector/cli.py",
+      "bytes": 1395,
+      "sha256": "f000a30f3c27759e072ae4954e2fc06d355ce5f1e73b138a2fb1be0692a08dfd"
+    },
+    {
+      "path": "color-inspector/color_inspector/__init__.py",
+      "bytes": 176,
+      "sha256": "561192366dc9d6eca93624e947c702a453c6d99380ed193cddf7e19e205fe92a"
+    },
+    {
+      "path": "color-inspector/color_inspector/analysis.py",
+      "bytes": 6337,
+      "sha256": "6265e2f0f0a99cf1e691304f57fe5997f0bb2c5d5fce8db36b2d6006854da1cc"
+    },
+    {
+      "path": "color-inspector/IMPLEMENTATION.md",
+      "bytes": 2196,
+      "sha256": "65f10371849ae51a6b42b4cc336ed1c5fd665d64baf228452225e0753b06437c"
+    },
+    {
+      "path": "color-inspector/README.md",
+      "bytes": 7888,
+      "sha256": "b7bdb51e9bfce43439c4603eaeb14cdaa8b2644d738d91f25bdba3cf497dc301"
+    },
+    {
+      "path": "color-inspector/requirements.txt",
+      "bytes": 54,
+      "sha256": "b3e20a275114c7e89c9a2fbd7584f9ecbb69ff477189a817cc3fe0279adad157"
+    },
+    {
+      "path": "color-inspector/tests/test_inspector.py",
+      "bytes": 7525,
+      "sha256": "458e8679f89bfe70048cc93542976888da3c4128dbaf89ad8073d6a6c0b6d051"
+    },
+    {
+      "path": "darkroom-finish参考.md",
+      "bytes": 12088,
+      "sha256": "1f62348cc0702f68896486965446c99fd47d98946be67a5f045e2b3140ef376f"
     },
     {
       "path": "knowledge-base/data/guidance1/guidance1-cases.yaml",
@@ -648,14 +723,124 @@
       "sha256": "10414ab21b5bc43dd6b436cc5676567fecd41c79b0e0ef117da842e8fc96966b"
     },
     {
+      "path": "knowledge-base/textbook/_tools/build_indexes.py",
+      "bytes": 22942,
+      "sha256": "8582890fbfca69997a62d2f9e586d3d52dbda446ddc6fceb9304c34c529e7db9"
+    },
+    {
+      "path": "knowledge-base/textbook/_tools/convert_briggs_markdown.py",
+      "bytes": 10629,
+      "sha256": "1642b0862abe8921ec688a2c106d8c6215a1e9593aa7cb5506dea498a4864282"
+    },
+    {
+      "path": "knowledge-base/textbook/_tools/download_briggs_html.py",
+      "bytes": 5875,
+      "sha256": "12954433a27fb360b34ca3cbbf9ed1036f2eafc4e7f3d068d8b5389a2bbd99c7"
+    },
+    {
+      "path": "knowledge-base/textbook/_tools/download_sources.py",
+      "bytes": 7010,
+      "sha256": "16ffa5be900c233054de976f2af7e0c12319b1b81acbb019a199806a7b5f0548"
+    },
+    {
+      "path": "knowledge-base/textbook/_tools/extract_handbook_first_figure.py",
+      "bytes": 3876,
+      "sha256": "f0f174c46e450e6b26ab98663306eeaab85b32bcb6c55d393f64d166550e69b1"
+    },
+    {
+      "path": "knowledge-base/textbook/_tools/verify_downloads.py",
+      "bytes": 7439,
+      "sha256": "019aef7500fab95675ba080604d483a040536a5a9ef49e93a62b20622a6930f8"
+    },
+    {
+      "path": "knowledge-base/textbook/darktable/INDEX.md",
+      "bytes": 42403,
+      "sha256": "d335ad8b6b83acdc9762d82e765649948f9b7b7e1aaa22e791e0a62c31ed7959"
+    },
+    {
+      "path": "knowledge-base/textbook/rawpedia/INDEX.md",
+      "bytes": 17636,
+      "sha256": "700ed12195006d361307936b48fe06fc788ffbcf87bb04164a5f8bb08d2edee0"
+    },
+    {
+      "path": "knowledge-base/textbook/README.md",
+      "bytes": 3643,
+      "sha256": "ee55eb161c0f2fdbee27f5f7fc30912b7ce6ce9557faaa66e9542a78211892ca"
+    },
+    {
+      "path": "knowledge-base/textbook/the-dimensions-of-colour/README.md",
+      "bytes": 7284,
+      "sha256": "791cc29a6547a72ebd6ab08c2dd58df36a9284bbee255648b33e04198cec9475"
+    },
+    {
       "path": "knowledge-base/validation/validation-report.md",
       "bytes": 4899,
       "sha256": "0982d83231aeff8f0ebc365e8fab2d352b267a2a9ca95f65a23a86c0ae9a08d4"
     },
     {
-      "path": "agent3-kb-guided-mode.md",
-      "bytes": 5081,
-      "sha256": "b9e0f121d944b1caf9d11ac3ddde9ac7b931803f3283c129825eb51bb7b4cbfa"
+      "path": "LICENSE",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 1651,
+      "sha256": "b244fc4b06ecaf5300a84db3a98680cd0df04e82bc4b31e6301c49ac58cb81d2"
+    },
+    {
+      "path": "photo-color-research/00_研究导航与覆盖矩阵.md",
+      "bytes": 14228,
+      "sha256": "ddb9ec5ed42fe38368360d653b76df808ef820915122eaaf70760212f001fc22"
+    },
+    {
+      "path": "photo-color-research/01_来源目录与阅读记录.md",
+      "bytes": 25815,
+      "sha256": "80c53ce09a614d35c050f00bdd784b7191f038b45fa8746112ced088219a3c56"
+    },
+    {
+      "path": "photo-color-research/02_照片调色证据卡.md",
+      "bytes": 42448,
+      "sha256": "f8d121a3327d386d57f5bd39ab4ffe915567a8361d4a5adb3b15615c5bc427d2"
+    },
+    {
+      "path": "photo-color-research/03_代表作品与创作者案例.md",
+      "bytes": 7927,
+      "sha256": "5b7118e626112138307a7419f9055250cd4894cab01b03556db077225612d094"
+    },
+    {
+      "path": "photo-color-research/04_冲突反例与未决问题.md",
+      "bytes": 8290,
+      "sha256": "2bcb061dcb1895b8180299ead08d0aef6d7fba4405f52f3c1642c61fd7719dfe"
+    },
+    {
+      "path": "photo-color-research/05_交给主agent的分析材料.md",
+      "bytes": 14297,
+      "sha256": "7e54f62fd22e02ec9a8b9392b7a4abbe81e8874b19656b33012ab40a993d2860"
+    },
+    {
+      "path": "photo-color-research/06_照片调色规律与决策方法_v1.md",
+      "bytes": 32318,
+      "sha256": "c7f3c54f14c68e75e0fc36c3f90537c8b883cb0b90d3998b894d566de691b9c0"
+    },
+    {
+      "path": "photo-color-research/07_小模型照片调色提示词_v1.md",
+      "bytes": 15488,
+      "sha256": "326f8c6f997fe7cf922ce4c94375284772279e25dbad43d8872c6a2fe0bb0f25"
+    },
+    {
+      "path": "photo-color-research/08_输入工具映射与输出示例_v1.md",
+      "bytes": 21170,
+      "sha256": "7175a7f5bd9aa812affb15bc8b3ac6755cd56f1ef052b4be915a9aaba7aee856"
+    },
+    {
+      "path": "photo-color-research/09_规则溯源与情境审查_v1.md",
+      "bytes": 21829,
+      "sha256": "7c04cb29db193f9ff908c5ff1c8a8613d2815224c5a5c3c1e52e1b2e28387b32"
+    },
+    {
+      "path": "photo-color-research/10_v2调色方法提炼与整合说明.md",
+      "bytes": 4948,
+      "sha256": "1aefa0c284b9fbd5b18aaa78693c52fff730f65940f7c9c23a49119b2ed17c75"
     },
     {
       "path": "plan.md",
@@ -663,19 +848,14 @@
       "sha256": "472ede00a86000b87eb885e00e1bec9a1deac02825e843ea8d598491c15f9beb"
     },
     {
+      "path": "README.md",
+      "bytes": 3985,
+      "sha256": "ab78da1868c6293732a72137dfae970a658c78bbe86329c985e133e4bb18f591"
+    },
+    {
       "path": "visual_choice.md",
       "bytes": 12844,
       "sha256": "f6c71f7c6480290ba9135f2528518c309549591911fdd601e8b74e8472547d01"
-    },
-    {
-      "path": "BACKUP.md",
-      "bytes": 719,
-      "sha256": "8954715d7e70f91bd754b41ab782cdead057f7d1fa5b7568a065a418edae54bf"
-    },
-    {
-      "path": ".gitignore",
-      "bytes": 225,
-      "sha256": "ed8aeedcc8f7aad4a2be4df26a44f30540e7359ec5bd6bae6f8e3fd12d328b29"
     }
   ]
 }

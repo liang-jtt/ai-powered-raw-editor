@@ -5,6 +5,22 @@ import {
   PROMPTS,
 } from "../prompts.js";
 import { DEFAULT_EDITABLE_SECTIONS } from "../constants.js";
+import { getReviewStageGuidance } from "../prompts-v2.js";
+
+it("delivers a field reference for every default review section", () => {
+  for (const section of DEFAULT_EDITABLE_SECTIONS) {
+    const reference = getParameterRangesForSections([section]);
+    expect(reference).toContain(`[${section}]`);
+    expect(reference).toMatch(/^- \w+/m);
+  }
+  const guidance = getReviewStageGuidance("standardize", DEFAULT_EDITABLE_SECTIONS);
+  for (const field of ["CurveMode2", "Redlow", "Band4", "LumaMode", "EdgedetectionRadius", "HalocontrolEnabled", "HalocontrolAmount"]) {
+    expect(guidance).toContain(field);
+  }
+  for (const section of ["Color appearance", "Channel Mixer", "Directional Pyramid Denoising"]) {
+    expect(DEFAULT_EDITABLE_SECTIONS).not.toContain(section);
+  }
+});
 
 describe("luminance editing and tonal guidance", () => {
   it("opens the existing Lab lightness section with activation and curve instructions", () => {

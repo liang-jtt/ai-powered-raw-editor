@@ -1,10 +1,11 @@
 import path from "node:path";
 import { DEFAULT_VISION_MODEL } from "./constants.js";
-import type { ImageFormat } from "./types.js";
+import type { ImageFormat, PromptVersion } from "./types.js";
 
 export interface OutputIdentity {
   output?: string;
   preset?: string;
+  promptVersion?: PromptVersion;
   model?: string | string[];
 }
 
@@ -51,7 +52,7 @@ export function createOutputPaths(
     : options.model || DEFAULT_VISION_MODEL;
   const stem = path.join(
     parsed.dir,
-    `${parsed.name}_${safe(options.preset || "default")}_${safe(model)}_${shanghaiTimestamp(now)}`,
+    `${parsed.name}_${safe(options.preset || "default")}_${options.promptVersion ?? "v1"}_${safe(model)}_${shanghaiTimestamp(now)}`,
   );
   return { pp3Path: `${stem}.pp3`, imagePath: `${stem}.${extension}` };
 }

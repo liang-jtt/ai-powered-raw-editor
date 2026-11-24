@@ -1,9 +1,3 @@
-# AIPP3 source backup
+# Source backup
 
-Snapshot captured 2026-11-07T16:10:48.920Z.
-
-Includes the current art-main application (Locallab, viewer, clear mode), color-inspector, aesthetic-assessors and knowledge-base. Directory layout matches the original workspace; run the application from art-main/.
-
-Excluded: credentials and local configuration, RAW/photos and rendered results, model checkpoints and downloaded runtime sources, Python/Node environments, build output and temporary files. Restore local configuration from the examples and follow module READMEs for dependencies and ICAA checkpoint setup.
-
-This backup does not rerun or certify the implementation tests. Previous Locallab results are documented under art-main/docs/.
+The manifest records the original local source files copied into this public snapshot before Git line-ending normalization. The root README maps the full local workspace. Local photos, outputs, textbook bodies, credentials, dependencies, model weights, generated builds and temporary files are excluded. Textbook indexes and preparation scripts are included.

@@ -7,14 +7,18 @@ import {
   generatePP3FromRawImage,
   generateMultiPP3FromRawImage,
 } from "./agent.js";
-import { ImageFormat } from "./types.js";
-import { DEFAULT_VISION_MODEL } from "./constants.js";
+import { ImageFormat, PromptVersion } from "./types.js";
+import { validatePromptSelection } from "./prompt-selection.js";
+import { DEFAULT_EDITABLE_SECTIONS, DEFAULT_VISION_MODEL } from "./constants.js";
+import { runReview } from "./ai-generation/review-run.js";
 import { createOutputPaths, shanghaiTimestamp } from "./output-naming.js";
 import fs from "node:fs";
 import path from "node:path";
 import packageJson from "../package.json" with { type: "json" };
 
 interface ProcessImageOptions {
+  review?: boolean;
+  fullSize?: boolean;
   output?: string;
   pp3Only?: boolean;
   provider?: string;
@@ -24,6 +28,8 @@ interface ProcessImageOptions {
   quality?: number;
   prompt?: string;
   preset?: string;
+  promptVersion?: PromptVersion;
+  referenceId?: string;
   base?: string;
   sections?: string;
   tiff?: boolean;
@@ -73,17 +79,37 @@ async function saveOutputRecord(
   inputPath: string,
   options: ProcessImageOptions,
   paths: { pp3Path: string; imagePath: string },
+  sources?: { requestPath?: string; responsePath?: string },
 ) {
   const now = new Date();
   const recordPath = `${options.pp3Only ? paths.pp3Path : paths.imagePath}.run.json`;
+  const input = path.parse(inputPath);
+  const previewExtension = options.previewFormat === "png" ? "png" : "jpg";
+  const previewPath = path.join(
+    input.dir,
+    `${input.name}_preview.${previewExtension}`,
+  );
+  const requestPath = `${paths.pp3Path}.ai-request.txt`;
+  const responsePath = `${paths.pp3Path}.ai-response.txt`;
+  await fs.promises.copyFile(
+    sources?.requestPath ?? `${previewPath}.ai-request.txt`,
+    requestPath,
+  );
+  await fs.promises.copyFile(
+    sources?.responsePath ?? `${previewPath}.ai-response.txt`,
+    responsePath,
+  );
   await fs.promises.writeFile(
     recordPath,
     JSON.stringify(
       {
         input: path.resolve(inputPath),
         preset: options.preset || "default",
+        prompt_version: options.promptVersion ?? "v1",
         model: options.model || DEFAULT_VISION_MODEL,
         provider: options.provider || "openai",
+        prompt_request: path.resolve(requestPath),
+        prompt_response: path.resolve(responsePath),
         completed_at: now.toISOString(),
         completed_at_shanghai: shanghaiTimestamp(now),
         timezone: "Asia/Shanghai",
@@ -129,6 +155,8 @@ async function generateMultiPP3Result(
     keepPreview: options.keepPreview,
     prompt: options.prompt,
     preset: options.preset,
+    promptVersion: options.promptVersion,
+    referenceId: options.referenceId,
     sections: options.sections?.split(",").filter((s) => s.trim() !== ""),
     previewQuality: options.previewQuality,
     previewFormat: options.previewFormat,
@@ -208,7 +236,12 @@ async function processMultiGeneration(
   }
 
   if (options.pp3Only) {
-    await saveOutputRecord(inputPath, options, { pp3Path, imagePath });
+    await saveOutputRecord(
+      inputPath,
+      options,
+      { pp3Path, imagePath },
+      result.bestResult,
+    );
     return;
   }
 
@@ -219,7 +252,12 @@ async function processMultiGeneration(
       options.verbose,
     );
   }
-  await saveOutputRecord(inputPath, options, { pp3Path, imagePath });
+  await saveOutputRecord(
+    inputPath,
+    options,
+    { pp3Path, imagePath },
+    result.bestResult,
+  );
 
   if (!options.verbose && !options.keepPreview) {
     await cleanupIntermediateFiles(result.allResults, result.bestResult);
@@ -241,6 +279,8 @@ async function processSingleGeneration(
     keepPreview: options.keepPreview,
     prompt: options.prompt,
     preset: options.preset,
+    promptVersion: options.promptVersion,
+    referenceId: options.referenceId,
     sections: options.sections?.split(",").filter((s) => s.trim() !== ""),
     previewQuality: options.previewQuality,
     previewFormat: options.previewFormat,
@@ -280,7 +320,31 @@ export async function processImage(
   inputPath: string,
   options: ProcessImageOptions = {},
 ) {
+  validatePromptSelection({
+    preset: options.preset,
+    promptVersion: options.promptVersion,
+    referenceId: options.referenceId,
+    prompt: options.review ? undefined : options.prompt,
+  });
   await validateInputFile(inputPath);
+  if (options.fullSize && !options.review) throw new Error("--full-size requires --review");
+  if (options.review) {
+    if (options.promptVersion !== "v2" || options.preset !== "clear" ||
+        Array.isArray(options.model) || (options.generations ?? 1) !== 1) {
+      throw new Error("--review requires v2 clear, a single model and one generation");
+    }
+    if (options.png || options.tiff || options.previewFormat === "png" || (options.fullSize && options.pp3Only)) {
+      throw new Error("--review uses JPEG previews and optional --full-size JPEG export");
+    }
+    return runReview({
+      input: inputPath, base: options.base,
+      directory: options.output ?? path.join(path.dirname(inputPath), path.parse(inputPath).name + "-review"),
+      provider: options.provider || "openai", model: options.model || DEFAULT_VISION_MODEL,
+      sections: options.sections?.split(",").map(s=>s.trim()).filter(Boolean) ?? DEFAULT_EDITABLE_SECTIONS,
+      referenceId: options.referenceId, goal: options.prompt, fullSize: !!options.fullSize, keepPreview: !!options.keepPreview,
+      previewQuality: options.previewQuality, quality: options.quality,
+    });
+  }
 
   // Use multi-generation if generations > 1 OR if model is an array of models
   return (options.generations && options.generations > 1) ||
@@ -310,13 +374,15 @@ void yargs(hideBin(process.argv))
             "Output file path (defaults to input.pp3 or input_processed.jpg)",
           type: "string",
         })
+        .option("review", {type:"boolean", describe:"Review overall tone/color in up to 3 calls; --output sets a unique run folder prefix. Default output: selected PP3 and small JPEG."})
+        .option("full-size", {type:"boolean", describe:"Export one full-size winner JPEG in review mode"})
         .option("pp3-only", {
           describe: "Only generate PP3 file without processing the image",
           type: "boolean",
         })
         .option("prompt", {
           alias: "p",
-          describe: "Prompt text for AI analysis",
+          describe: "Custom prompt, or a photo-specific goal appended to each stage in --review mode",
           type: "string",
         })
         .option("preset", {
@@ -324,6 +390,16 @@ void yargs(hideBin(process.argv))
             "Preset (default: no style preset; clear: light, color separation and depth; aggressive, creative, balanced, technical, kb-guided)",
           type: "string",
           default: "default",
+        })
+        .option("reference-id", {
+          describe: "Limit v2 clear to one catalog entry (default: all entries)",
+          type: "string",
+        })
+        .option("prompt-version", {
+          describe: "Prompt version (v2 currently requires --preset clear)",
+          type: "string",
+          choices: ["v1", "v2"],
+          default: "v1",
         })
         .option("provider", {
           describe: "AI provider to use",
@@ -426,6 +502,8 @@ void yargs(hideBin(process.argv))
     async (argv) => {
       try {
         await processImage(argv.input, {
+          review: argv.review,
+          fullSize: argv["full-size"],
           output: argv.output,
           pp3Only: argv["pp3-only"],
           provider: argv.provider,
@@ -437,6 +515,8 @@ void yargs(hideBin(process.argv))
           quality: argv.quality,
           prompt: argv.prompt,
           preset: argv.preset,
+          promptVersion: argv["prompt-version"] as PromptVersion,
+          referenceId: argv["reference-id"],
           base: argv.base,
           sections: argv.sections,
           tiff: argv.tiff,

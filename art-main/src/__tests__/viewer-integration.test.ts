@@ -29,7 +29,8 @@ vi.mock("ai", () => ({
     text: "EXECUTION:\n```\n[Exposure]\nCompensation=0.3\n```",
   })),
 }));
-vi.mock("node:fs", () => ({
+vi.mock("node:fs", async (original) => ({
+  ...await original<typeof import("node:fs")>(),
   default: { promises: { writeFile: vi.fn(async () => {}) } },
 }));
 import { processAIGeneration } from "../ai-generation/ai-processor.js";
@@ -42,6 +43,20 @@ import { generatePP3FromRawImage } from "../agent.js";
 
 describe("pre-edit viewer integration", () => {
   beforeEach(() => vi.clearAllMocks());
+  it("forwards v2 from the public single-generation API into the actual model request", async () => {
+    await generatePP3FromRawImage({
+      inputPath: "input.ARW",
+      visionModel: "test",
+      preset: "clear",
+      promptVersion: "v2",
+      sections: ["Exposure"],
+    });
+    const request = vi.mocked(generateText).mock.calls[0][0];
+    const text = JSON.stringify(request.messages);
+    expect(text).toContain("摄影判断与基础显影");
+    expect(text).not.toContain("不要强行大幅抬升高光或阴影");
+    expect(text).toContain("scores_10.color=5.7");
+  });
   it.each([
     "default",
     "clear",

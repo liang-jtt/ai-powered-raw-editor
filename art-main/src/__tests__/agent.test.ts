@@ -31,6 +31,7 @@ vi.mock("node:fs", () => ({
       unlink: vi.fn(),
       access: vi.fn(),
       mkdir: vi.fn(),
+      copyFile: vi.fn(),
     },
   },
 }));

@@ -1,6 +1,7 @@
 import { LanguageModel } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { openaiCompatible } from "./providers/openai-compatible.js";
+import { deepseek } from "./providers/deepseek.js";
 import { anthropic } from "@ai-sdk/anthropic";
 import { google } from "@ai-sdk/google";
 import { xai } from "@ai-sdk/xai";
@@ -25,6 +26,7 @@ const AVAILABLE_PROVIDERS = [
   "fireworks",
   "togetherai",
   "openrouter",
+  "deepseek",
 ] as const;
 
 type ProviderName = (typeof AVAILABLE_PROVIDERS)[number];
@@ -66,6 +68,9 @@ export function provider(p: string): (modelName: string) => LanguageModel {
     }
     case "openrouter": {
       return openrouter;
+    }
+    case "deepseek": {
+      return deepseek;
     }
     default: {
       throw new Error(

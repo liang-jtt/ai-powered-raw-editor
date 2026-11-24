@@ -1,0 +1,332 @@
+# darktable 官方手册 Markdown
+
+**版本：** 稳定版 `release-5.6`，共 302 篇正文，直接保存原文。
+
+**路径差异：** 截图提到的 `color dimensions` 和 `possible color artifacts` 在这一稳定版中位于 `special-topics/color-management/`；不是开发版的 `color-pipeline/` 子目录。
+
+## 重点章节
+
+- [darktable's color pipeline](content/special-topics/color-pipeline.md)：场景参照、显示参照、线性浮点及模块预期。
+- [color dimensions](content/special-topics/color-management/color-dimensions.md)：亮度/明度、色度、饱和度及相关概念。
+- [possible color artifacts](content/special-topics/color-management/color-artifacts.md)：偏色、色域和处理伪影。
+- [color spaces](content/special-topics/color-management/color-spaces.md)：色彩空间和表示方式。
+- [unbounded colors](content/special-topics/color-management/unbounded-colors.md)：无界 RGB 值与色域。
+- [the pixelpipe and module order](content/darkroom/pixelpipe/the-pixelpipe-and-module-order.md)：处理管线与模块顺序。
+- [color balance rgb](content/module-reference/processing-modules/color-balance-rgb.md)：颜色分级及亮度、色度、饱和度调整。
+- [color equalizer](content/module-reference/processing-modules/color-equalizer.md)：按色相调整颜色属性。
+- [color zones](content/module-reference/processing-modules/color-zones.md)：选择性调色及曲线。
+- [parametric masks](content/darkroom/masking-and-blending/masks/parametric.md)：按颜色/明度限制局部调整范围。
+
+## 全部正文
+
+- [darktable](content/_index.md) — `content/_index.md`
+- [Contributing to the Docs](content/contributing/_index.md) — `content/contributing/_index.md`
+- [development & deployment](content/contributing/development-deployment.md) — `content/contributing/development-deployment.md`
+- [overview](content/contributing/overview.md) — `content/contributing/overview.md`
+- [styles & conventions](content/contributing/styles-conventions.md) — `content/contributing/styles-conventions.md`
+- [translations setup](content/contributing/translations-setup.md) — `content/contributing/translations-setup.md`
+- [translators guide](content/contributing/translators-guide.md) — `content/contributing/translators-guide.md`
+- [workflow](content/contributing/workflow.md) — `content/contributing/workflow.md`
+- [Darkroom](content/darkroom/_index.md) — `content/darkroom/_index.md`
+- [darkroom view layout](content/darkroom/darkroom-view-layout.md) — `content/darkroom/darkroom-view-layout.md`
+- [masking & blending](content/darkroom/masking-and-blending/_index.md) — `content/darkroom/masking-and-blending/_index.md`
+- [blend modes](content/darkroom/masking-and-blending/blend-modes.md) — `content/darkroom/masking-and-blending/blend-modes.md`
+- [masks](content/darkroom/masking-and-blending/masks/_index.md) — `content/darkroom/masking-and-blending/masks/_index.md`
+- [AI masking](content/darkroom/masking-and-blending/masks/ai-masking.md) — `content/darkroom/masking-and-blending/masks/ai-masking.md`
+- [combining drawn & parametric masks](content/darkroom/masking-and-blending/masks/drawn-and-parametric.md) — `content/darkroom/masking-and-blending/masks/drawn-and-parametric.md`
+- [drawn masks](content/darkroom/masking-and-blending/masks/drawn.md) — `content/darkroom/masking-and-blending/masks/drawn.md`
+- [overview](content/darkroom/masking-and-blending/masks/overview.md) — `content/darkroom/masking-and-blending/masks/overview.md`
+- [parametric masks](content/darkroom/masking-and-blending/masks/parametric.md) — `content/darkroom/masking-and-blending/masks/parametric.md`
+- [raster masks](content/darkroom/masking-and-blending/masks/raster.md) — `content/darkroom/masking-and-blending/masks/raster.md`
+- [mask refinement & additional controls](content/darkroom/masking-and-blending/masks/refinement-controls.md) — `content/darkroom/masking-and-blending/masks/refinement-controls.md`
+- [overview](content/darkroom/masking-and-blending/overview.md) — `content/darkroom/masking-and-blending/overview.md`
+- [organization](content/darkroom/organization/_index.md) — `content/darkroom/organization/_index.md`
+- [manage module layouts](content/darkroom/organization/manage-module-layouts.md) — `content/darkroom/organization/manage-module-layouts.md`
+- [module groups](content/darkroom/organization/module-groups.md) — `content/darkroom/organization/module-groups.md`
+- [overview](content/darkroom/organization/overview.md) — `content/darkroom/organization/overview.md`
+- [quick access panel](content/darkroom/organization/quick-access-panel.md) — `content/darkroom/organization/quick-access-panel.md`
+- [overview](content/darkroom/overview.md) — `content/darkroom/overview.md`
+- [the pixelpipe](content/darkroom/pixelpipe/_index.md) — `content/darkroom/pixelpipe/_index.md`
+- [the history stack](content/darkroom/pixelpipe/history-stack.md) — `content/darkroom/pixelpipe/history-stack.md`
+- [the anatomy of a processing module](content/darkroom/pixelpipe/the-anatomy-of-a-module.md) — `content/darkroom/pixelpipe/the-anatomy-of-a-module.md`
+- [the pixelpipe & module order](content/darkroom/pixelpipe/the-pixelpipe-and-module-order.md) — `content/darkroom/pixelpipe/the-pixelpipe-and-module-order.md`
+- [undo and redo](content/darkroom/pixelpipe/undo-redo.md) — `content/darkroom/pixelpipe/undo-redo.md`
+- [processing modules](content/darkroom/processing-modules/_index.md) — `content/darkroom/processing-modules/_index.md`
+- [curves](content/darkroom/processing-modules/curves.md) — `content/darkroom/processing-modules/curves.md`
+- [deprecated modules](content/darkroom/processing-modules/deprecated.md) — `content/darkroom/processing-modules/deprecated.md`
+- [module controls](content/darkroom/processing-modules/module-controls.md) — `content/darkroom/processing-modules/module-controls.md`
+- [module header](content/darkroom/processing-modules/module-header.md) — `content/darkroom/processing-modules/module-header.md`
+- [multiple instances](content/darkroom/processing-modules/multiple-instances.md) — `content/darkroom/processing-modules/multiple-instances.md`
+- [presets](content/darkroom/processing-modules/presets.md) — `content/darkroom/processing-modules/presets.md`
+- [wavelets](content/darkroom/processing-modules/wavelets.md) — `content/darkroom/processing-modules/wavelets.md`
+- [Guides & Tutorials](content/guides-tutorials/_index.md) — `content/guides-tutorials/_index.md`
+- [batch-editing images](content/guides-tutorials/batch-editing.md) — `content/guides-tutorials/batch-editing.md`
+- [developing monochrome images](content/guides-tutorials/monochrome.md) — `content/guides-tutorials/monochrome.md`
+- [other resources](content/guides-tutorials/other-resources.md) — `content/guides-tutorials/other-resources.md`
+- [Lighttable](content/lighttable/_index.md) — `content/lighttable/_index.md`
+- [digital asset management](content/lighttable/digital-asset-management/_index.md) — `content/lighttable/digital-asset-management/_index.md`
+- [collections & film rolls](content/lighttable/digital-asset-management/collections.md) — `content/lighttable/digital-asset-management/collections.md`
+- [image grouping](content/lighttable/digital-asset-management/grouping.md) — `content/lighttable/digital-asset-management/grouping.md`
+- [metadata and tagging](content/lighttable/digital-asset-management/metadata-tagging.md) — `content/lighttable/digital-asset-management/metadata-tagging.md`
+- [image sequence](content/lighttable/digital-asset-management/sequence.md) — `content/lighttable/digital-asset-management/sequence.md`
+- [star ratings & color labels](content/lighttable/digital-asset-management/star-color.md) — `content/lighttable/digital-asset-management/star-color.md`
+- [thumbnails](content/lighttable/digital-asset-management/thumbnails.md) — `content/lighttable/digital-asset-management/thumbnails.md`
+- [lighttable modes](content/lighttable/lighttable-modes/_index.md) — `content/lighttable/lighttable-modes/_index.md`
+- [culling](content/lighttable/lighttable-modes/culling.md) — `content/lighttable/lighttable-modes/culling.md`
+- [filemanager](content/lighttable/lighttable-modes/filemanager.md) — `content/lighttable/lighttable-modes/filemanager.md`
+- [full preview](content/lighttable/lighttable-modes/full-preview.md) — `content/lighttable/lighttable-modes/full-preview.md`
+- [zoomable lighttable](content/lighttable/lighttable-modes/zoomable-lighttable.md) — `content/lighttable/lighttable-modes/zoomable-lighttable.md`
+- [lighttable view layout](content/lighttable/lighttable-view-layout.md) — `content/lighttable/lighttable-view-layout.md`
+- [overview](content/lighttable/overview.md) — `content/lighttable/overview.md`
+- [undo/redo](content/lighttable/undo-redo.md) — `content/lighttable/undo-redo.md`
+- [Scripting with Lua](content/lua/_index.md) — `content/lua/_index.md`
+- [a simple lua example](content/lua/a-simple-example.md) — `content/lua/a-simple-example.md`
+- [lua API](content/lua/api.md) — `content/lua/api.md`
+- [basic principles](content/lua/basic-principles.md) — `content/lua/basic-principles.md`
+- [building user interface elements](content/lua/building-ui-elements.md) — `content/lua/building-ui-elements.md`
+- [calling lua from dbus](content/lua/calling-from-dbus.md) — `content/lua/calling-from-dbus.md`
+- [using darktable from a lua script](content/lua/darktable-from-lua.md) — `content/lua/darktable-from-lua.md`
+- [darktable's scripts](content/lua/darktables-scripts.md) — `content/lua/darktables-scripts.md`
+- [exporting images with lua](content/lua/exporting-images.md) — `content/lua/exporting-images.md`
+- [overview](content/lua/overview.md) — `content/lua/overview.md`
+- [printing labeled images](content/lua/printing-labeled-images.md) — `content/lua/printing-labeled-images.md`
+- [sharing scripts](content/lua/sharing-scripts.md) — `content/lua/sharing-scripts.md`
+- [adding a simple shortcut](content/lua/simple-shortcut.md) — `content/lua/simple-shortcut.md`
+- [Map](content/map/_index.md) — `content/map/_index.md`
+- [map view layout](content/map/map-view-layout.md) — `content/map/map-view-layout.md`
+- [overview](content/map/overview.md) — `content/map/overview.md`
+- [Module Reference](content/module-reference/_index.md) — `content/module-reference/_index.md`
+- [overview](content/module-reference/overview.md) — `content/module-reference/overview.md`
+- [processing modules](content/module-reference/processing-modules/_index.md) — `content/module-reference/processing-modules/_index.md`
+- [AgX](content/module-reference/processing-modules/agx.md) — `content/module-reference/processing-modules/agx.md`
+- [astrophoto denoise](content/module-reference/processing-modules/astrophoto-denoise.md) — `content/module-reference/processing-modules/astrophoto-denoise.md`
+- [base curve](content/module-reference/processing-modules/base-curve.md) — `content/module-reference/processing-modules/base-curve.md`
+- [(deprecated) basic adjustments](content/module-reference/processing-modules/basic-adjustments.md) — `content/module-reference/processing-modules/basic-adjustments.md`
+- [bloom](content/module-reference/processing-modules/bloom.md) — `content/module-reference/processing-modules/bloom.md`
+- [blurs](content/module-reference/processing-modules/blurs.md) — `content/module-reference/processing-modules/blurs.md`
+- [censorize](content/module-reference/processing-modules/censorize.md) — `content/module-reference/processing-modules/censorize.md`
+- [(deprecated) channel mixer](content/module-reference/processing-modules/channel-mixer.md) — `content/module-reference/processing-modules/channel-mixer.md`
+- [chromatic aberrations](content/module-reference/processing-modules/chromatic-aberrations.md) — `content/module-reference/processing-modules/chromatic-aberrations.md`
+- [color balance rgb](content/module-reference/processing-modules/color-balance-rgb.md) — `content/module-reference/processing-modules/color-balance-rgb.md`
+- [color balance](content/module-reference/processing-modules/color-balance.md) — `content/module-reference/processing-modules/color-balance.md`
+- [color calibration](content/module-reference/processing-modules/color-calibration.md) — `content/module-reference/processing-modules/color-calibration.md`
+- [color contrast](content/module-reference/processing-modules/color-contrast.md) — `content/module-reference/processing-modules/color-contrast.md`
+- [color correction](content/module-reference/processing-modules/color-correction.md) — `content/module-reference/processing-modules/color-correction.md`
+- [color equalizer](content/module-reference/processing-modules/color-equalizer.md) — `content/module-reference/processing-modules/color-equalizer.md`
+- [color harmonizer](content/module-reference/processing-modules/color-harmonizer.md) — `content/module-reference/processing-modules/color-harmonizer.md`
+- [color look up table](content/module-reference/processing-modules/color-look-up-table.md) — `content/module-reference/processing-modules/color-look-up-table.md`
+- [color mapping](content/module-reference/processing-modules/color-mapping.md) — `content/module-reference/processing-modules/color-mapping.md`
+- [color reconstruction](content/module-reference/processing-modules/color-reconstruction.md) — `content/module-reference/processing-modules/color-reconstruction.md`
+- [color zones](content/module-reference/processing-modules/color-zones.md) — `content/module-reference/processing-modules/color-zones.md`
+- [colorize](content/module-reference/processing-modules/colorize.md) — `content/module-reference/processing-modules/colorize.md`
+- [composite](content/module-reference/processing-modules/composite.md) — `content/module-reference/processing-modules/composite.md`
+- [(deprecated) contrast brightness saturation](content/module-reference/processing-modules/contrast-brightness-saturation.md) — `content/module-reference/processing-modules/contrast-brightness-saturation.md`
+- [contrast equalizer](content/module-reference/processing-modules/contrast-equalizer.md) — `content/module-reference/processing-modules/contrast-equalizer.md`
+- [(deprecated) crop and rotate](content/module-reference/processing-modules/crop-rotate.md) — `content/module-reference/processing-modules/crop-rotate.md`
+- [crop](content/module-reference/processing-modules/crop.md) — `content/module-reference/processing-modules/crop.md`
+- [(deprecated) defringe](content/module-reference/processing-modules/defringe.md) — `content/module-reference/processing-modules/defringe.md`
+- [demosaic](content/module-reference/processing-modules/demosaic.md) — `content/module-reference/processing-modules/demosaic.md`
+- [denoise (profiled)](content/module-reference/processing-modules/denoise-profiled.md) — `content/module-reference/processing-modules/denoise-profiled.md`
+- [diffuse or sharpen](content/module-reference/processing-modules/diffuse.md) — `content/module-reference/processing-modules/diffuse.md`
+- [dither or posterize](content/module-reference/processing-modules/dither-or-posterize.md) — `content/module-reference/processing-modules/dither-or-posterize.md`
+- [enlarge canvas](content/module-reference/processing-modules/enlarge-canvas.md) — `content/module-reference/processing-modules/enlarge-canvas.md`
+- [exposure](content/module-reference/processing-modules/exposure.md) — `content/module-reference/processing-modules/exposure.md`
+- [external raster mask](content/module-reference/processing-modules/external-raster.md) — `content/module-reference/processing-modules/external-raster.md`
+- [(deprecated) fill light](content/module-reference/processing-modules/fill-light.md) — `content/module-reference/processing-modules/fill-light.md`
+- [filmic rgb](content/module-reference/processing-modules/filmic-rgb.md) — `content/module-reference/processing-modules/filmic-rgb.md`
+- [framing](content/module-reference/processing-modules/framing.md) — `content/module-reference/processing-modules/framing.md`
+- [(deprecated) global tonemap](content/module-reference/processing-modules/global-tonemap.md) — `content/module-reference/processing-modules/global-tonemap.md`
+- [graduated density](content/module-reference/processing-modules/graduated-density.md) — `content/module-reference/processing-modules/graduated-density.md`
+- [grain](content/module-reference/processing-modules/grain.md) — `content/module-reference/processing-modules/grain.md`
+- [haze removal](content/module-reference/processing-modules/haze-removal.md) — `content/module-reference/processing-modules/haze-removal.md`
+- [highlight reconstruction](content/module-reference/processing-modules/highlight-reconstruction.md) — `content/module-reference/processing-modules/highlight-reconstruction.md`
+- [highpass](content/module-reference/processing-modules/highpass.md) — `content/module-reference/processing-modules/highpass.md`
+- [hot pixels](content/module-reference/processing-modules/hot-pixels.md) — `content/module-reference/processing-modules/hot-pixels.md`
+- [input color profile](content/module-reference/processing-modules/input-color-profile.md) — `content/module-reference/processing-modules/input-color-profile.md`
+- [(deprecated) invert](content/module-reference/processing-modules/invert.md) — `content/module-reference/processing-modules/invert.md`
+- [lens correction](content/module-reference/processing-modules/lens-correction.md) — `content/module-reference/processing-modules/lens-correction.md`
+- [(deprecated) levels](content/module-reference/processing-modules/levels.md) — `content/module-reference/processing-modules/levels.md`
+- [liquify](content/module-reference/processing-modules/liquify.md) — `content/module-reference/processing-modules/liquify.md`
+- [local contrast](content/module-reference/processing-modules/local-contrast.md) — `content/module-reference/processing-modules/local-contrast.md`
+- [lowlight vision](content/module-reference/processing-modules/lowlight-vision.md) — `content/module-reference/processing-modules/lowlight-vision.md`
+- [lowpass](content/module-reference/processing-modules/lowpass.md) — `content/module-reference/processing-modules/lowpass.md`
+- [LUT 3D](content/module-reference/processing-modules/lut-3D.md) — `content/module-reference/processing-modules/lut-3D.md`
+- [monochrome](content/module-reference/processing-modules/monochrome.md) — `content/module-reference/processing-modules/monochrome.md`
+- [negadoctor](content/module-reference/processing-modules/negadoctor.md) — `content/module-reference/processing-modules/negadoctor.md`
+- [orientation](content/module-reference/processing-modules/orientation.md) — `content/module-reference/processing-modules/orientation.md`
+- [output color profile](content/module-reference/processing-modules/output-color-profile.md) — `content/module-reference/processing-modules/output-color-profile.md`
+- [raw black/white point](content/module-reference/processing-modules/raw-black-white-point.md) — `content/module-reference/processing-modules/raw-black-white-point.md`
+- [raw chromatic aberrations](content/module-reference/processing-modules/raw-chromatic-aberrations.md) — `content/module-reference/processing-modules/raw-chromatic-aberrations.md`
+- [raw denoise](content/module-reference/processing-modules/raw-denoise.md) — `content/module-reference/processing-modules/raw-denoise.md`
+- [retouch](content/module-reference/processing-modules/retouch.md) — `content/module-reference/processing-modules/retouch.md`
+- [rgb curve](content/module-reference/processing-modules/rgb-curve.md) — `content/module-reference/processing-modules/rgb-curve.md`
+- [rgb levels](content/module-reference/processing-modules/rgb-levels.md) — `content/module-reference/processing-modules/rgb-levels.md`
+- [rgb primaries](content/module-reference/processing-modules/rgb-primaries.md) — `content/module-reference/processing-modules/rgb-primaries.md`
+- [rotate and perspective](content/module-reference/processing-modules/rotate-perspective.md) — `content/module-reference/processing-modules/rotate-perspective.md`
+- [rotate pixels](content/module-reference/processing-modules/rotate-pixels.md) — `content/module-reference/processing-modules/rotate-pixels.md`
+- [scale pixels](content/module-reference/processing-modules/scale-pixels.md) — `content/module-reference/processing-modules/scale-pixels.md`
+- [shadows and highlights](content/module-reference/processing-modules/shadows-and-highlights.md) — `content/module-reference/processing-modules/shadows-and-highlights.md`
+- [sharpen](content/module-reference/processing-modules/sharpen.md) — `content/module-reference/processing-modules/sharpen.md`
+- [sigmoid](content/module-reference/processing-modules/sigmoid.md) — `content/module-reference/processing-modules/sigmoid.md`
+- [soften](content/module-reference/processing-modules/soften.md) — `content/module-reference/processing-modules/soften.md`
+- [split-toning](content/module-reference/processing-modules/split-toning.md) — `content/module-reference/processing-modules/split-toning.md`
+- [(deprecated) spot removal](content/module-reference/processing-modules/spot-removal.md) — `content/module-reference/processing-modules/spot-removal.md`
+- [surface blur](content/module-reference/processing-modules/surface-blur.md) — `content/module-reference/processing-modules/surface-blur.md`
+- [tone curve](content/module-reference/processing-modules/tone-curve.md) — `content/module-reference/processing-modules/tone-curve.md`
+- [tone equalizer](content/module-reference/processing-modules/tone-equalizer.md) — `content/module-reference/processing-modules/tone-equalizer.md`
+- [(deprecated) tone mapping](content/module-reference/processing-modules/tone-mapping.md) — `content/module-reference/processing-modules/tone-mapping.md`
+- [unbreak input profile](content/module-reference/processing-modules/unbreak-input-profile.md) — `content/module-reference/processing-modules/unbreak-input-profile.md`
+- [velvia](content/module-reference/processing-modules/velvia.md) — `content/module-reference/processing-modules/velvia.md`
+- [(deprecated) vibrance](content/module-reference/processing-modules/vibrance.md) — `content/module-reference/processing-modules/vibrance.md`
+- [vignetting](content/module-reference/processing-modules/vignetting.md) — `content/module-reference/processing-modules/vignetting.md`
+- [watermark](content/module-reference/processing-modules/watermark.md) — `content/module-reference/processing-modules/watermark.md`
+- [white balance](content/module-reference/processing-modules/white-balance.md) — `content/module-reference/processing-modules/white-balance.md`
+- [(deprecated) zone system](content/module-reference/processing-modules/zone-system.md) — `content/module-reference/processing-modules/zone-system.md`
+- [utility modules](content/module-reference/utility-modules/_index.md) — `content/module-reference/utility-modules/_index.md`
+- [darkroom](content/module-reference/utility-modules/darkroom/_index.md) — `content/module-reference/utility-modules/darkroom/_index.md`
+- [clipping warning](content/module-reference/utility-modules/darkroom/clipping.md) — `content/module-reference/utility-modules/darkroom/clipping.md`
+- [color assessment](content/module-reference/utility-modules/darkroom/color-assessment.md) — `content/module-reference/utility-modules/darkroom/color-assessment.md`
+- [duplicate manager](content/module-reference/utility-modules/darkroom/duplicate-manager.md) — `content/module-reference/utility-modules/darkroom/duplicate-manager.md`
+- [gamut check](content/module-reference/utility-modules/darkroom/gamut.md) — `content/module-reference/utility-modules/darkroom/gamut.md`
+- [global color picker](content/module-reference/utility-modules/darkroom/global-color-picker.md) — `content/module-reference/utility-modules/darkroom/global-color-picker.md`
+- [guides & overlays](content/module-reference/utility-modules/darkroom/guides-overlays.md) — `content/module-reference/utility-modules/darkroom/guides-overlays.md`
+- [high quality processing](content/module-reference/utility-modules/darkroom/high-quality-processing.md) — `content/module-reference/utility-modules/darkroom/high-quality-processing.md`
+- [history stack](content/module-reference/utility-modules/darkroom/history-stack.md) — `content/module-reference/utility-modules/darkroom/history-stack.md`
+- [image information line](content/module-reference/utility-modules/darkroom/image-info-line.md) — `content/module-reference/utility-modules/darkroom/image-info-line.md`
+- [mask manager](content/module-reference/utility-modules/darkroom/mask-manager.md) — `content/module-reference/utility-modules/darkroom/mask-manager.md`
+- [module order](content/module-reference/utility-modules/darkroom/module-order.md) — `content/module-reference/utility-modules/darkroom/module-order.md`
+- [navigation](content/module-reference/utility-modules/darkroom/navigation.md) — `content/module-reference/utility-modules/darkroom/navigation.md`
+- [raw overexposed warning](content/module-reference/utility-modules/darkroom/raw-overexposed.md) — `content/module-reference/utility-modules/darkroom/raw-overexposed.md`
+- [snapshots](content/module-reference/utility-modules/darkroom/snapshots.md) — `content/module-reference/utility-modules/darkroom/snapshots.md`
+- [soft proof](content/module-reference/utility-modules/darkroom/soft-proof.md) — `content/module-reference/utility-modules/darkroom/soft-proof.md`
+- [lighttable](content/module-reference/utility-modules/lighttable/_index.md) — `content/module-reference/utility-modules/lighttable/_index.md`
+- [history stack](content/module-reference/utility-modules/lighttable/history-stack.md) — `content/module-reference/utility-modules/lighttable/history-stack.md`
+- [import](content/module-reference/utility-modules/lighttable/import.md) — `content/module-reference/utility-modules/lighttable/import.md`
+- [(deprecated) lua scripts installer](content/module-reference/utility-modules/lighttable/lua-scripts-installer.md) — `content/module-reference/utility-modules/lighttable/lua-scripts-installer.md`
+- [scripts](content/module-reference/utility-modules/lighttable/scripts.md) — `content/module-reference/utility-modules/lighttable/scripts.md`
+- [selection](content/module-reference/utility-modules/lighttable/select.md) — `content/module-reference/utility-modules/lighttable/select.md`
+- [actions on selection](content/module-reference/utility-modules/lighttable/selected-image.md) — `content/module-reference/utility-modules/lighttable/selected-image.md`
+- [styles](content/module-reference/utility-modules/lighttable/styles.md) — `content/module-reference/utility-modules/lighttable/styles.md`
+- [timeline](content/module-reference/utility-modules/lighttable/timeline.md) — `content/module-reference/utility-modules/lighttable/timeline.md`
+- [map](content/module-reference/utility-modules/map/_index.md) — `content/module-reference/utility-modules/map/_index.md`
+- [find location](content/module-reference/utility-modules/map/find-location.md) — `content/module-reference/utility-modules/map/find-location.md`
+- [locations](content/module-reference/utility-modules/map/locations.md) — `content/module-reference/utility-modules/map/locations.md`
+- [map settings](content/module-reference/utility-modules/map/map-settings.md) — `content/module-reference/utility-modules/map/map-settings.md`
+- [print](content/module-reference/utility-modules/print/_index.md) — `content/module-reference/utility-modules/print/_index.md`
+- [print settings](content/module-reference/utility-modules/print/print-settings.md) — `content/module-reference/utility-modules/print/print-settings.md`
+- [shared](content/module-reference/utility-modules/shared/_index.md) — `content/module-reference/utility-modules/shared/_index.md`
+- [collection filters](content/module-reference/utility-modules/shared/collection-filters.md) — `content/module-reference/utility-modules/shared/collection-filters.md`
+- [collections](content/module-reference/utility-modules/shared/collections.md) — `content/module-reference/utility-modules/shared/collections.md`
+- [export](content/module-reference/utility-modules/shared/export.md) — `content/module-reference/utility-modules/shared/export.md`
+- [filmstrip](content/module-reference/utility-modules/shared/filmstrip.md) — `content/module-reference/utility-modules/shared/filmstrip.md`
+- [focus peaking](content/module-reference/utility-modules/shared/focus-peaking.md) — `content/module-reference/utility-modules/shared/focus-peaking.md`
+- [geotagging](content/module-reference/utility-modules/shared/geotagging.md) — `content/module-reference/utility-modules/shared/geotagging.md`
+- [image information](content/module-reference/utility-modules/shared/image-information.md) — `content/module-reference/utility-modules/shared/image-information.md`
+- [metadata editor](content/module-reference/utility-modules/shared/metadata-editor.md) — `content/module-reference/utility-modules/shared/metadata-editor.md`
+- [neural restore](content/module-reference/utility-modules/shared/neural-restore.md) — `content/module-reference/utility-modules/shared/neural-restore.md`
+- [recently used collections](content/module-reference/utility-modules/shared/recent-collections.md) — `content/module-reference/utility-modules/shared/recent-collections.md`
+- [scopes](content/module-reference/utility-modules/shared/scopes.md) — `content/module-reference/utility-modules/shared/scopes.md`
+- [tagging](content/module-reference/utility-modules/shared/tagging.md) — `content/module-reference/utility-modules/shared/tagging.md`
+- [tethering](content/module-reference/utility-modules/tethering/_index.md) — `content/module-reference/utility-modules/tethering/_index.md`
+- [camera settings](content/module-reference/utility-modules/tethering/camera-settings.md) — `content/module-reference/utility-modules/tethering/camera-settings.md`
+- [live view](content/module-reference/utility-modules/tethering/live-view.md) — `content/module-reference/utility-modules/tethering/live-view.md`
+- [session](content/module-reference/utility-modules/tethering/session.md) — `content/module-reference/utility-modules/tethering/session.md`
+- [Overview](content/overview/_index.md) — `content/overview/_index.md`
+- [sidecar files & non-destructive editing](content/overview/sidecar-files/_index.md) — `content/overview/sidecar-files/_index.md`
+- [local copies](content/overview/sidecar-files/local-copies.md) — `content/overview/sidecar-files/local-copies.md`
+- [importing sidecar files generated by other applications](content/overview/sidecar-files/sidecar-import.md) — `content/overview/sidecar-files/sidecar-import.md`
+- [sidecar files](content/overview/sidecar-files/sidecar.md) — `content/overview/sidecar-files/sidecar.md`
+- [supported file formats](content/overview/supported-file-formats.md) — `content/overview/supported-file-formats.md`
+- [user interface](content/overview/user-interface/_index.md) — `content/overview/user-interface/_index.md`
+- [bottom panel](content/overview/user-interface/bottom-panel.md) — `content/overview/user-interface/bottom-panel.md`
+- [filmstrip](content/overview/user-interface/filmstrip.md) — `content/overview/user-interface/filmstrip.md`
+- [keyboard shortcuts](content/overview/user-interface/keyboard-shortcuts.md) — `content/overview/user-interface/keyboard-shortcuts.md`
+- [screen layout](content/overview/user-interface/screen-layout.md) — `content/overview/user-interface/screen-layout.md`
+- [top panel](content/overview/user-interface/top-panel.md) — `content/overview/user-interface/top-panel.md`
+- [views](content/overview/user-interface/views.md) — `content/overview/user-interface/views.md`
+- [an introduction to darktable's workflow](content/overview/workflow/_index.md) — `content/overview/workflow/_index.md`
+- [export](content/overview/workflow/export.md) — `content/overview/workflow/export.md`
+- [import & review](content/overview/workflow/import-review.md) — `content/overview/workflow/import-review.md`
+- [introduction](content/overview/workflow/introduction.md) — `content/overview/workflow/introduction.md`
+- [process](content/overview/workflow/process.md) — `content/overview/workflow/process.md`
+- [Preferences & Settings](content/preferences-settings/_index.md) — `content/preferences-settings/_index.md`
+- [AI](content/preferences-settings/ai.md) — `content/preferences-settings/ai.md`
+- [backup settings & edits](content/preferences-settings/backups.md) — `content/preferences-settings/backups.md`
+- [configuration directory](content/preferences-settings/config-directory.md) — `content/preferences-settings/config-directory.md`
+- [darkroom](content/preferences-settings/darkroom.md) — `content/preferences-settings/darkroom.md`
+- [general](content/preferences-settings/general.md) — `content/preferences-settings/general.md`
+- [import](content/preferences-settings/import.md) — `content/preferences-settings/import.md`
+- [lighttable](content/preferences-settings/lighttable.md) — `content/preferences-settings/lighttable.md`
+- [lua options](content/preferences-settings/lua-options.md) — `content/preferences-settings/lua-options.md`
+- [miscellaneous](content/preferences-settings/miscellaneous.md) — `content/preferences-settings/miscellaneous.md`
+- [overview](content/preferences-settings/overview.md) — `content/preferences-settings/overview.md`
+- [presets](content/preferences-settings/presets.md) — `content/preferences-settings/presets.md`
+- [processing](content/preferences-settings/processing.md) — `content/preferences-settings/processing.md`
+- [security](content/preferences-settings/security.md) — `content/preferences-settings/security.md`
+- [shortcuts](content/preferences-settings/shortcuts.md) — `content/preferences-settings/shortcuts.md`
+- [storage](content/preferences-settings/storage.md) — `content/preferences-settings/storage.md`
+- [Print](content/print/_index.md) — `content/print/_index.md`
+- [overview](content/print/overview.md) — `content/print/overview.md`
+- [print view layout](content/print/print-view-layout.md) — `content/print/print-view-layout.md`
+- [Slideshow](content/slideshow/_index.md) — `content/slideshow/_index.md`
+- [overview](content/slideshow/overview.md) — `content/slideshow/overview.md`
+- [usage](content/slideshow/usage.md) — `content/slideshow/usage.md`
+- [Special Topics](content/special-topics/_index.md) — `content/special-topics/_index.md`
+- [AI features](content/special-topics/ai/_index.md) — `content/special-topics/ai/_index.md`
+- [GPU acceleration](content/special-topics/ai/gpu-acceleration.md) — `content/special-topics/ai/gpu-acceleration.md`
+- [how AI features work](content/special-topics/ai/how-ai-works.md) — `content/special-topics/ai/how-ai-works.md`
+- [overview](content/special-topics/ai/overview.md) — `content/special-topics/ai/overview.md`
+- [performance & troubleshooting](content/special-topics/ai/performance-and-troubleshooting.md) — `content/special-topics/ai/performance-and-troubleshooting.md`
+- [color management](content/special-topics/color-management/_index.md) — `content/special-topics/color-management/_index.md`
+- [possible color artifacts](content/special-topics/color-management/color-artifacts.md) — `content/special-topics/color-management/color-artifacts.md`
+- [darktable's color dimensions](content/special-topics/color-management/color-dimensions.md) — `content/special-topics/color-management/color-dimensions.md`
+- [darktable's color spaces](content/special-topics/color-management/color-spaces.md) — `content/special-topics/color-management/color-spaces.md`
+- [display profile](content/special-topics/color-management/display-profile.md) — `content/special-topics/color-management/display-profile.md`
+- [overview](content/special-topics/color-management/overview.md) — `content/special-topics/color-management/overview.md`
+- [rendering intent](content/special-topics/color-management/rendering-intent.md) — `content/special-topics/color-management/rendering-intent.md`
+- [rendering method](content/special-topics/color-management/rendering-method.md) — `content/special-topics/color-management/rendering-method.md`
+- [unbounded colors](content/special-topics/color-management/unbounded-colors.md) — `content/special-topics/color-management/unbounded-colors.md`
+- [darktable's color pipeline](content/special-topics/color-pipeline.md) — `content/special-topics/color-pipeline.md`
+- [using darktable-chart](content/special-topics/darktable-chart/_index.md) — `content/special-topics/darktable-chart/_index.md`
+- [making input images for darktable-chart](content/special-topics/darktable-chart/making-input-images.md) — `content/special-topics/darktable-chart/making-input-images.md`
+- [overview](content/special-topics/darktable-chart/overview.md) — `content/special-topics/darktable-chart/overview.md`
+- [process](content/special-topics/darktable-chart/process.md) — `content/special-topics/darktable-chart/process.md`
+- [reference values](content/special-topics/darktable-chart/reference-values.md) — `content/special-topics/darktable-chart/reference-values.md`
+- [source image](content/special-topics/darktable-chart/source-image.md) — `content/special-topics/darktable-chart/source-image.md`
+- [usage](content/special-topics/darktable-chart/usage.md) — `content/special-topics/darktable-chart/usage.md`
+- [memory & performance tuning](content/special-topics/mem-performance.md) — `content/special-topics/mem-performance.md`
+- [midi device support](content/special-topics/midi-device-support.md) — `content/special-topics/midi-device-support.md`
+- [OpenCL](content/special-topics/opencl/_index.md) — `content/special-topics/opencl/_index.md`
+- [activating OpenCL in darktable](content/special-topics/opencl/activate-opencl.md) — `content/special-topics/opencl/activate-opencl.md`
+- [the background](content/special-topics/opencl/background.md) — `content/special-topics/opencl/background.md`
+- [how OpenCL works](content/special-topics/opencl/how-opencl-works.md) — `content/special-topics/opencl/how-opencl-works.md`
+- [multiple devices](content/special-topics/opencl/multiple-devices.md) — `content/special-topics/opencl/multiple-devices.md`
+- [possible problems & solutions](content/special-topics/opencl/problems-solutions.md) — `content/special-topics/opencl/problems-solutions.md`
+- [scheduling profile](content/special-topics/opencl/scheduling-profile.md) — `content/special-topics/opencl/scheduling-profile.md`
+- [setting up OpenCL](content/special-topics/opencl/setting-up.md) — `content/special-topics/opencl/setting-up.md`
+- [OpenCL still does not run for me](content/special-topics/opencl/still-doesnt-work.md) — `content/special-topics/opencl/still-doesnt-work.md`
+- [program invocation](content/special-topics/program-invocation/_index.md) — `content/special-topics/program-invocation/_index.md`
+- [darktable-chart](content/special-topics/program-invocation/darktable-chart.md) — `content/special-topics/program-invocation/darktable-chart.md`
+- [darktable-cli](content/special-topics/program-invocation/darktable-cli.md) — `content/special-topics/program-invocation/darktable-cli.md`
+- [darktable-cltest](content/special-topics/program-invocation/darktable-cltest.md) — `content/special-topics/program-invocation/darktable-cltest.md`
+- [darktable-cmstest](content/special-topics/program-invocation/darktable-cmstest.md) — `content/special-topics/program-invocation/darktable-cmstest.md`
+- [darktable-generate-cache](content/special-topics/program-invocation/darktable-generate-cache.md) — `content/special-topics/program-invocation/darktable-generate-cache.md`
+- [darktable](content/special-topics/program-invocation/darktable.md) — `content/special-topics/program-invocation/darktable.md`
+- [gimp integration](content/special-topics/program-invocation/gimp-integration.md) — `content/special-topics/program-invocation/gimp-integration.md`
+- [invocation per OS](content/special-topics/program-invocation/invocation-per-OS.md) — `content/special-topics/program-invocation/invocation-per-OS.md`
+- [purge_non_existing_images.sh](content/special-topics/program-invocation/purge_non_existing_images_sh.md) — `content/special-topics/program-invocation/purge_non_existing_images_sh.md`
+- [variables](content/special-topics/variables.md) — `content/special-topics/variables.md`
+- [Tethering](content/tethering/_index.md) — `content/tethering/_index.md`
+- [examples](content/tethering/examples.md) — `content/tethering/examples.md`
+- [overview](content/tethering/overview.md) — `content/tethering/overview.md`
+- [tethering view layout](content/tethering/tethering-view-layout.md) — `content/tethering/tethering-view-layout.md`
+- [troubleshooting](content/tethering/troubleshooting.md) — `content/tethering/troubleshooting.md`
+
+## 来源与完整性
+
+- 官方仓库：[darktable-org/dtdocs](https://github.com/darktable-org/dtdocs)。
+- 分支：`release-5.6`；固定 Git tree：`0211f5ddeea10cba68b8ab5be61c6c9fa7e874e2`。
+- 正文：302 个 `.md` 文件；均保留原始 UTF-8 字节、front matter、贡献者信息和 Hugo 语法。
+- 本地文件是原文资料，不是中文翻译；本次未下载手册插图、视频、配置样例等资源，也未运行 Hugo 渲染。部分原文链接和短代码需回到官方站点查看。
+- 每个文件的下载地址、Git blob SHA-1、SHA-256 和字节数见 [下载清单](../_sources/darktable-manifest.json)。
+- [仓库附带 LICENSE](LICENSE) 已保留；未用 master 开发版替代稳定版正文。

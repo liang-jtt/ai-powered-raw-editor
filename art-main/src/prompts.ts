@@ -10,6 +10,10 @@ const EXPOSURE_RANGES = `
 - Black: -16384 to 16384 (black point adjustment - positive values darken image, negative values lighten shadows)
 - Contrast: -100 to 100 (increases or reduces contrast by applying a contrast curve centered at the average luminance level; tonalities above average are lifted/lowered while those below are lowered/lifted; same curve applied separately to each R, G and B channel)
 - Saturation: -100 to 100 (adjusts image saturation by applying a multiplier to pixel saturation levels in HSV color space)
+- Curve and Curve2 are successive tone curves. CurveMode applies to Curve; CurveMode2 applies to Curve2. To edit one, write its complete value under [Exposure]. 0; is linear. Cubic spline syntax: 1;x0;y0;x1;y1;...; with normalized input/output levels, increasing x and a trailing semicolon. Example: Curve=1;0;0;0.5;0.6;1;1; raises middle input levels while retaining the endpoints.
+- CurveMode / CurveMode2 values: Standard applies the curve to each RGB channel independently; increasing contrast can increase saturation and shift hue. WeightedStd blends channel results to limit those hue shifts. FilmLike preserves HSV hue while contrast changes can still change saturation.
+- SatAndValueBlending changes HSV value and saturation toward white for positive gain; negative gain lowers value while preserving hue and saturation. Luminance derives one multiplier from the luminance curve and scales all three channels together. Perceptual adjusts the color response to maintain perceived hue and saturation as contrast changes.
+- The neutral baseline is the diagonal from (0,0) to (1,1), y=x; hue-based flat curves use the horizontal neutral baseline y=0.5.
 `;
 
 const WHITE_BALANCE_RANGES = `
@@ -17,6 +21,7 @@ const WHITE_BALANCE_RANGES = `
 - Setting: Camera | Auto (RGB grey) | Auto (Temperature correlation) | Custom | Daylight | Cloudy | Shade | Underwater | Tungsten | Fluorescent | Lamp | LED | Flash
 - Temperature: 1500 to 25000 (color temperature in Kelvin; lower values = cooler/bluer, higher = warmer/yellower)
 - Green: 0.2 to 2.5 (green-magenta tint; <1 = more magenta, >1 = more green)
+- When manually changing Temperature or Green, also write Setting=Custom in [White Balance] for the manual adjustment to take effect.
 `;
 
 // Verified against RawTherapee 5.13 labcurve.cc, procparams.cc and diagonalcurvetypes.h.
@@ -27,6 +32,11 @@ const LUMINANCE_CURVE_RANGES = `
 - Contrast: -100 to 100 (contrast of Lab L* around average lightness, rather than separate RGB-channel contrast)
 - Chromaticity: -100 to 100 (color strength in Lab a*/b*; a separate control from lightness)
 - LCurve: semicolon-separated lightness transfer curve, input L* to output L* on normalized 0–1 axes. 0; is the identity/default curve. For a cubic spline, use 1;x0;y0;x1;y1;...; with increasing x coordinates and x/y in 0–1. Identity example: 1;0;0;1;1;. Values above the identity line brighten that tonal range; values below it darken it. Curve coordinates are not pixel positions or a spatial mask.
+- LCurve selects by input lightness across hues. Chromaticity changes chroma across hues; 0 is neutral. For an adjustment restricted by input hue, use the following fields of this same enabled section:
+- lhCurve: change lightness by input hue. Raise a control point above the horizontal neutral line to lighten that hue range, or lower it to darken it.
+- chCurve: change chroma by input hue. Raise a control point to increase chroma in that hue range, or lower it to reduce chroma. All occurrences of similar hues across the frame can respond.
+- PP3 syntax for either hue curve: 0; resets that field. For a shaped curve write 1; followed by repeated x;y;leftTangent;rightTangent; groups, with decimal points and a trailing semicolon. Replace the entire value of the exact existing key. Order points by increasing x on the cyclic 0–1 hue axis; the last point connects back to the first. y=0.5 is neutral, with y in 0–1. The tangent values control the transition on each side; 0.35;0.35; is a usable example. Place neutral points on either side of the hues to change.
+- Syntax example for a chroma increase around x=0.625: chCurve=1;0.5;0.5;0.35;0.35;0.625;0.7;0.35;0.35;0.75;0.5;0.35;0.35;. Use the same point format with lhCurve for lightness. The peak x selects a hue band (around blue on a 210-degree sRGB test swatch); determine coverage from the rendered preview. The viewer's HSV hue in degrees does not directly specify the exact engine coordinate.
 `;
 
 const SHARPENING_RANGES = `
@@ -38,10 +48,10 @@ const SHARPENING_RANGES = `
 - Amount: 0 to 500 (sharpening strength - 0-100 for subtle, 100-300 for moderate, 300+ for strong)
 - Threshold: 0;0;1000;1000 (curve for tonal range targeting - format: shadow point; highlight point; shadow threshold; highlight threshold)
 - OnlyEdges: true | false (when true, only sharpens edges)
-- EdgeDetectionRadius: 0.5 to 3.0 (radius for edge detection when OnlyEdges is true)
+- EdgedetectionRadius: 0.5 to 3.0 (radius for edge detection when OnlyEdges is true)
 - EdgeTolerance: 100 to 3000 (tolerance for edge detection - lower values detect more edges)
-- HaloControlEnabled: true | false (enables halo reduction)
-- HaloControlAmount: 0 to 100 (strength of halo reduction)
+- HalocontrolEnabled: true | false (enables halo reduction)
+- HalocontrolAmount: 0 to 100 (strength of halo reduction)
 - DeconvRadius: 0.4 to 2.0 (RL deconvolution radius - matches lens blur characteristics)
 - DeconvAmount: 0 to 300 (RL deconvolution strength)
 - DeconvDamping: 0 to 100 (RL damping - reduces effect on finest details)
@@ -60,6 +70,7 @@ const DEHAZE_RANGES = `
 - Strength: 0 to 100 (haze removal intensity - 0=no effect, 100=full effect)
 - Saturation: 0 to 200 (color saturation in dehazed areas)
 - Depth: 0 to 100 (depth of effect)
+- Enabled: set true in this section when applying its adjustments; false bypasses the tool.
 `;
 
 const SHADOWS_HIGHLIGHTS_RANGES = `
@@ -69,6 +80,7 @@ const SHADOWS_HIGHLIGHTS_RANGES = `
 - HighlightTonalWidth: 0 to 100 (controls range of tones affected by Highlights slider - higher values affect more tones)
 - ShadowTonalWidth: 0 to 100 (controls range of tones affected by Shadows slider - higher values affect more tones)
 - Radius: 0 to 100 (controls the size of the area used for local adjustments - higher values affect larger areas)
+- Enabled: set true in this section when applying its adjustments; false bypasses the tool.
 `;
 
 const RETINEX_RANGES = `
@@ -124,6 +136,7 @@ const LOCAL_CONTRAST_RANGES = `
 - Amount: 0.0 to 2.0 (overall strength - amplifies differences between original and blurred image)
 - Darkness: 0.0 to 2.0 (dark areas enhancement - higher values make dark areas darker)
 - Lightness: 0.0 to 2.0 (light areas enhancement - higher values make light areas lighter)
+- Enabled: set true in this section when applying its adjustments; false bypasses the tool.
 `;
 
 const LOCALLAB_RANGES = `
@@ -173,8 +186,36 @@ marks this profile geometry UNAVAILABLE, omit Locallab edits. Do not change geom
 and place spots against the old preview in the same response.
 `;
 
+// Common color toning parameters
+export const COLOR_TONING_RANGES = `
+[ColorToning]
+- Redlow: -100 to 100 (red tones in shadows)
+- Greenlow: -100 to 100 (green tones in shadows)
+- Bluelow: -100 to 100 (blue tones in shadows)
+- Redhigh: -100 to 100 (red tones in highlights)
+- Greenhigh: -100 to 100 (green tones in highlights)
+- Bluehigh: -100 to 100 (blue tones in highlights)
+- Balance: -100 to 100 (balance between shadows and highlights)
+`;
+
+const RGB_CURVE_RANGES = `
+[RGB Curves]
+- Enabled: set true to apply this section. rCurve, gCurve and bCurve act on red, green and blue input channel values respectively. 0; is linear. For a cubic spline use 1;x0;y0;x1;y1;...; with increasing input x and output y in 0–1. Example: rCurve=1;0;0;0.5;0.6;1;1;.
+- LumaMode=false applies the channel curves to RGB; different curves change color balance. LumaMode=true uses their contributions to change luminosity while retaining image color.
+- The neutral baseline is the diagonal from (0,0) to (1,1), y=x; hue-based flat curves use the horizontal neutral baseline y=0.5.
+`;
+
+const TONE_EQUALIZER_RANGES = `
+[ToneEqualizer]
+- Enabled: set true to apply the global tonal bands. Band0, Band1, Band2, Band3 and Band4 affect progressively brighter tones, from blacks through shadows, midtones and highlights to whites. 0 is neutral; raise a band to brighten its range or lower it to darken it. Adjacent ranges overlap. Example: Band2=10 with the other bands at 0 changes the middle range.
+- The baseline also contains Band5, Pivot and Regularization. Their detailed behavior is not established by the available global tool documentation; preserve their existing values when editing the bands.
+`;
+
 // Map of section names to their parameter ranges
 const PARAMETER_RANGES_BY_SECTION: Record<string, string> = {
+  ColorToning: COLOR_TONING_RANGES,
+  ToneEqualizer: TONE_EQUALIZER_RANGES,
+  "RGB Curves": RGB_CURVE_RANGES,
   Locallab: LOCALLAB_RANGES,
   Exposure: EXPOSURE_RANGES,
   "Luminance Curve": LUMINANCE_CURVE_RANGES,
@@ -206,18 +247,6 @@ export function getParameterRangesForSections(sections: string[]): string {
     .filter(Boolean)
     .join("\n");
 }
-
-// Common color toning parameters
-export const COLOR_TONING_RANGES = `
-[ColorToning]
-- Redlow: -100 to 100 (red tones in shadows)
-- Greenlow: -100 to 100 (green tones in shadows)
-- Bluelow: -100 to 100 (blue tones in shadows)
-- Redhigh: -100 to 100 (red tones in highlights)
-- Greenhigh: -100 to 100 (green tones in highlights)
-- Bluehigh: -100 to 100 (blue tones in highlights)
-- Balance: -100 to 100 (balance between shadows and highlights)
-`;
 
 // Common key rules for all prompts
 export const COMMON_KEY_RULES = `
@@ -490,6 +519,11 @@ const TONAL_GUIDANCE = `明暗与色彩处理原则：
 上述顺序是同一次调参中的规划顺序，不代表修后循环；局部调整能力以本次开放章节的参数说明为准。
 `;
 
+const LOCAL_EDIT_GUIDANCE = `在上述整体调色目标与全局调整计划的基础上，判断是否有区域需要使用 Locallab 单独处理。局部调整用于补充全局参数难以兼顾的区域关系，例如主体与背景的亮度差、某一区域的明暗层次或色度表现。
+
+结合整体效果决定区域的位置、范围、过渡和调整强度，使局部变化与全局光线、颜色及空间关系协调。在 PLAN 中简要说明拟使用区域的目的及预期变化，并输出对应的 PP3 参数。是否使用局部调整及区域数量，由照片需要决定。
+`;
+
 // Function to get prompt by preset name with dynamic parameter ranges
 export function getPromptByPreset(
   preset = "default",
@@ -524,6 +558,9 @@ export function getPromptByPreset(
     !prompt.includes("CenterX_i")
   ) {
     prompt += `\n${LOCALLAB_RANGES}`;
+  }
+  if (template && (sections === undefined || sections.includes("Locallab"))) {
+    prompt += `\n${LOCAL_EDIT_GUIDANCE}`;
   }
   return prompt;
 }

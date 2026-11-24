@@ -9,6 +9,7 @@ import {
   ImageFormat,
   TiffCompression,
   BitDepth,
+  PromptVersion,
 } from "../types.js";
 
 /**
@@ -71,6 +72,8 @@ export async function generateSinglePP3Profile(
   previewQuality: number,
   previewExtension: string,
   isMultiModel: boolean,
+  promptVersion: PromptVersion = "v1",
+  referenceId?: string,
 ): Promise<GenerationResult | null> {
   try {
     const pp3Content = await processAIGeneration({
@@ -81,6 +84,8 @@ export async function generateSinglePP3Profile(
       visionModel: currentModel,
       prompt,
       preset,
+      promptVersion,
+      referenceId,
       maxRetries,
       verbose,
     });
@@ -92,7 +97,7 @@ export async function generateSinglePP3Profile(
 
     const pp3Path = path.join(
       directoryName,
-      `${baseName}_gen${String(index + 1)}${modelSuffix}.pp3`,
+      `${baseName}_${promptVersion}_gen${String(index + 1)}${modelSuffix}.pp3`,
     );
 
     // Ensure the directory exists before writing files
@@ -100,10 +105,15 @@ export async function generateSinglePP3Profile(
 
     await fs.promises.writeFile(pp3Path, pp3Content);
 
+    const requestPath = `${pp3Path}.ai-request.txt`;
+    const responsePath = `${pp3Path}.ai-response.txt`;
+    await fs.promises.copyFile(`${previewPath}.ai-request.txt`, requestPath);
+    await fs.promises.copyFile(`${previewPath}.ai-response.txt`, responsePath);
+
     // Create evaluation image with same format/quality as preview for consistency
     const evaluationImagePath = path.join(
       directoryName,
-      `${baseName}_gen${String(index + 1)}${modelSuffix}_eval.${previewExtension}`,
+      `${baseName}_${promptVersion}_gen${String(index + 1)}${modelSuffix}_eval.${previewExtension}`,
     );
 
     // Ensure the directory exists before creating the evaluation image
@@ -126,6 +136,8 @@ export async function generateSinglePP3Profile(
       evaluationImagePath,
       generationIndex: index,
       success: true,
+      requestPath,
+      responsePath,
     };
   } catch (error) {
     if (verbose) {
@@ -214,6 +226,8 @@ export async function generateMultiplePP3Profiles(
   outputQuality?: number,
   tiffCompression?: TiffCompression,
   bitDepth?: BitDepth,
+  promptVersion: PromptVersion = "v1",
+  referenceId?: string,
 ): Promise<MultiGenerationResult> {
   const generationResults: GenerationResult[] = [];
   const extension = inputPath.slice(inputPath.lastIndexOf("."));
@@ -266,6 +280,8 @@ export async function generateMultiplePP3Profiles(
       previewQuality,
       previewExtension,
       Array.isArray(visionModel),
+      promptVersion,
+      referenceId,
     );
     if (result) {
       generationResults.push(result);
@@ -303,7 +319,7 @@ export async function generateMultiplePP3Profiles(
   // Generate final output image with the winning PP3
   const finalOutputPath = path.join(
     directoryName,
-    `${baseName}_final${modelSuffix}.${outputFormat}`,
+    `${baseName}_${promptVersion}_final${modelSuffix}.${outputFormat}`,
   );
 
   if (verbose) {

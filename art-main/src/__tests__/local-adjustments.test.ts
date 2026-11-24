@@ -115,8 +115,8 @@ describe("controlled Locallab PP3 writes", () => {
   });
 });
 describe("Locallab prompt contract", () => {
-  it("opens local editing by default", () =>
-    expect(DEFAULT_EDITABLE_SECTIONS).toContain("Locallab"));
+  it("requires explicit opt-in for local editing", () =>
+    expect(DEFAULT_EDITABLE_SECTIONS).not.toContain("Locallab"));
   it.each(Object.keys(PROMPTS))(
     "documents creation, native coordinates and optional use in %s",
     (p) => {

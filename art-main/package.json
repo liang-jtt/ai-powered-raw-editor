@@ -101,6 +101,7 @@
   "homepage": "https://github.com/tychenjiajun/art#readme",
   "files": [
     "dist",
+    "knowledge/darkroom-finish",
     "README.md",
     "README.zh-CN.md",
     "LICENSE"

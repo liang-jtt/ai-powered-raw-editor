@@ -69,6 +69,49 @@ afterEach(() => {
 });
 
 describe("processImage", () => {
+  it("forwards the selected prompt version and records it alongside explicit output paths", async () => {
+    await processImage(TEST_INPUT_FILE, {
+      output: path.join(TEST_OUTPUT_DIR, "v2-check.pp3"),
+      pp3Only: true,
+      preset: "clear",
+      promptVersion: "v2",
+    });
+    expect(generatePP3FromRawImage).toHaveBeenCalledWith(
+      expect.objectContaining({ preset: "clear", promptVersion: "v2" }),
+    );
+    const recordCall = vi
+      .mocked(fs.promises.writeFile)
+      .mock.calls.find(([file]) => String(file).endsWith(".run.json"));
+    expect(recordCall).toBeDefined();
+    const record = JSON.parse(String(recordCall![1]));
+    expect(record.prompt_version).toBe("v2");
+    expect(record.prompt_request).toBe(
+      path.resolve(TEST_OUTPUT_DIR, "v2-check.pp3.ai-request.txt"),
+    );
+    expect(fs.promises.copyFile).toHaveBeenCalledWith(
+      expect.stringContaining("IMG_0080_preview.jpg.ai-request.txt"),
+      path.join(TEST_OUTPUT_DIR, "v2-check.pp3.ai-request.txt"),
+    );
+  });
+
+  it.each([{ generations: 2 }, { model: ["first", "second"] }])(
+    "forwards v2 through CLI multi-generation selection: %j",
+    async (choice) => {
+      vi.mocked(generateMultiPP3FromRawImage).mockRejectedValueOnce(
+        new Error("stop before render"),
+      );
+      await expect(
+        processImage(TEST_INPUT_FILE, {
+          preset: "clear",
+          promptVersion: "v2",
+          ...choice,
+        }),
+      ).rejects.toThrow("stop before render");
+      expect(generateMultiPP3FromRawImage).toHaveBeenCalledWith(
+        expect.objectContaining({ preset: "clear", promptVersion: "v2" }),
+      );
+    },
+  );
   it("should throw error for empty input path", async () => {
     await expect(processImage("")).rejects.toThrow(
       "Input path cannot be empty",
@@ -134,6 +177,8 @@ describe("processImage", () => {
         processedImagePath: "/path/to/best_processed.jpg",
         evaluationImagePath: "/path/to/best_eval.jpg",
         success: true,
+        requestPath: "/path/to/winner.pp3.ai-request.txt",
+        responsePath: "/path/to/winner.pp3.ai-response.txt",
       },
       allResults: [
         {
@@ -166,6 +211,11 @@ describe("processImage", () => {
       generations: 2,
       verbose: true,
     });
+
+    expect(fs.promises.copyFile).toHaveBeenCalledWith(
+      "/path/to/winner.pp3.ai-request.txt",
+      `${outputPath}.ai-request.txt`,
+    );
 
     expect(generateMultiPP3FromRawImage).toHaveBeenCalledWith({
       inputPath: TEST_INPUT_FILE,

@@ -10,7 +10,8 @@ import {
   splitPP3ContentBySections,
   splitContentIntoSections,
 } from "../pp3-sections/section-parser.js";
-import { getPromptByPreset, EVALUATION_PROMPT } from "../prompts.js";
+import { EVALUATION_PROMPT } from "../prompts.js";
+import { selectEditingPrompt } from "../prompt-selection.js";
 import {
   parseSearchReplaceBlocks,
   parseDirectSectionChanges,
@@ -20,7 +21,7 @@ import {
   reconstructPP3Content,
 } from "../pp3-sections/section-manipulation.js";
 import { applySearchReplaceBlocks } from "../pp3-processing/search-replace.js";
-import { GenerationResult } from "../types.js";
+import { GenerationResult, PromptVersion } from "../types.js";
 import { localGeometryProblem } from "../pp3-sections/local-adjustments.js";
 import { analyzeViewer, formatViewerForAI } from "../viewer/index.js";
 import {
@@ -129,6 +130,8 @@ export async function processAIGeneration({
   visionModel,
   prompt,
   preset,
+  promptVersion = "v1",
+  referenceId,
   maxRetries,
   verbose,
 }: {
@@ -139,9 +142,18 @@ export async function processAIGeneration({
   visionModel: string | string[];
   prompt: string | undefined;
   preset: string;
+  promptVersion?: PromptVersion;
+  referenceId?: string;
   maxRetries: number;
   verbose: boolean;
 }): Promise<string> {
+  const promptText = selectEditingPrompt({
+    preset,
+    promptVersion,
+    referenceId,
+    prompt,
+    sections,
+  });
   const viewer = await analyzeViewer(previewPath);
   const imageData = await readImageData(viewer.image_path, verbose);
   if (verbose) console.log(`Viewer report saved: ${previewPath}.viewer.json`);
@@ -155,7 +167,6 @@ export async function processAIGeneration({
   const aiProvider = handleProviderSetup(providerName, visionModel);
   const toBeEdited = includedSections.join("\n");
 
-  const promptText = getPromptByPreset(prompt ?? preset, sections);
   const problem = sections.includes("Locallab")
     ? localGeometryProblem(basePP3Content ?? "")
     : undefined;

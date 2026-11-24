@@ -156,6 +156,14 @@ export async function analyzeViewer(
     .withIccProfile("srgb")
     .png()
     .toFile(imagePath);
+  return analyzePreparedViewer(imagePath, root, regions);
+}
+
+export async function analyzePreparedViewer(
+  imagePath: string,
+  root = process.env.VIEWER_ROOT ?? fileURLToPath(new URL("../../../", import.meta.url)),
+  regions: ViewerRegion[] = [],
+): Promise<ViewerReport> {
   const localPython = path.join(
     root,
     "aesthetic-assessors",
@@ -182,7 +190,9 @@ export async function analyzeViewer(
     regions,
   );
   await fs.promises.writeFile(
-    `${previewPath}.viewer.json`,
+    imagePath.endsWith(".viewer.png")
+      ? imagePath.slice(0, -4) + ".json"
+      : imagePath + ".viewer.json",
     JSON.stringify(report, null, 2),
   );
   return report;

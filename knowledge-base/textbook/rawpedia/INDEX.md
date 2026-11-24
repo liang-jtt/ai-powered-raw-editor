@@ -1,0 +1,183 @@
+# RawPedia 官方 Markdown
+
+**范围：** RawTherapee 官方文档仓库的无语言后缀正文，共 154 篇，直接保存原文。
+
+**阅读入口：** 曝光与曲线 → Lab 调整 → 色彩管理 → 工具链顺序。截图里的 `The Image Editor Tab` 在当前仓库中只是重定向，实际正文请读 `Editor`。
+
+## 重点章节
+
+- [Exposure](content/Exposure/index.md)：曝光补偿、高光压缩、黑位和 Tone Curves。
+- [Lab Adjustments](content/Lab_Adjustments/index.md)：明度、对比度、色度和 Lab 曲线。
+- [Color Management](content/Color_Management/index.md)：输入、工作、抽象与输出配置。
+- [Editor（编辑器实际正文）](content/Editor/index.md)：编辑器布局、预览及使用流程。
+- [The Image Editor Tab（旧名称）](content/The_Image_Editor_Tab/index.md)：上游保留的重定向文件。
+- [Toolchain Pipeline](content/Toolchain_Pipeline/index.md)：处理工具的实际执行顺序及线性/非线性处理。
+- [Color Toning](content/Color_Toning/index.md)：分色调与颜色混合。
+
+## 全部正文
+
+- [8-bit and 16-bit](content/8-bit_and_16-bit/index.md) — `content/8-bit_and_16-bit/index.md`
+- [Batch Processing Tab](content/Batch_Processing_Tab.md) — `content/Batch_Processing_Tab.md`
+- [Black-and-White](content/Black-and-White/index.md) — `content/Black-and-White/index.md`
+- [Black-and-White addon](content/Black-and-White_addon/index.md) — `content/Black-and-White_addon/index.md`
+- [CIECAM02](content/CIECAM02/index.md) — `content/CIECAM02/index.md`
+- [Camconst.json](content/Camconst.json.md) — `content/Camconst.json.md`
+- [Capture Sharpening](content/Capture_Sharpening/index.md) — `content/Capture_Sharpening/index.md`
+- [Channel Mixer](content/Channel_Mixer/index.md) — `content/Channel_Mixer/index.md`
+- [Chromatic Aberration](content/Chromatic_Aberration/index.md) — `content/Chromatic_Aberration/index.md`
+- [Clipping Indication](content/Clipping_Indication/index.md) — `content/Clipping_Indication/index.md`
+- [Coding Rawpedia pages](content/Coding_Rawpedia_pages.md) — `content/Coding_Rawpedia_pages.md`
+- [Color Management](content/Color_Management/index.md) — `content/Color_Management/index.md`
+- [Color Management Tab](content/Color_Management_Tab.md) — `content/Color_Management_Tab.md`
+- [Color Management addon](content/Color_Management_addon/index.md) — `content/Color_Management_addon/index.md`
+- [Color Toning](content/Color_Toning/index.md) — `content/Color_Toning/index.md`
+- [Comparison of the 3 Rawtherapee noise reduction tools](content/Comparison_of_the_3_Rawtherapee_noise_reduction_tools.md) — `content/Comparison_of_the_3_Rawtherapee_noise_reduction_tools.md`
+- [Contrast by Detail Levels](content/Contrast_by_Detail_Levels/index.md) — `content/Contrast_by_Detail_Levels/index.md`
+- [Contributing](content/Contributing.md) — `content/Contributing.md`
+- [Creating processing profiles for general use](content/Creating_processing_profiles_for_general_use/index.md) — `content/Creating_processing_profiles_for_general_use/index.md`
+- [Crop](content/Crop/index.md) — `content/Crop/index.md`
+- [Dark-Frame](content/Dark-Frame/index.md) — `content/Dark-Frame/index.md`
+- [Dark Frame](content/Dark_Frame/index.md) — `content/Dark_Frame/index.md`
+- [Defringe](content/Defringe/index.md) — `content/Defringe/index.md`
+- [Demosaicing](content/Demosaicing/index.md) — `content/Demosaicing/index.md`
+- [Dynamic Range Compression](content/Dynamic_Range_Compression/index.md) — `content/Dynamic_Range_Compression/index.md`
+- [Dynamic processing profiles](content/Dynamic_processing_profiles/index.md) — `content/Dynamic_processing_profiles/index.md`
+- [Edges and Microcontrast](content/Edges_and_Microcontrast/index.md) — `content/Edges_and_Microcontrast/index.md`
+- [Editor Tab Modes](content/Editor_Tab_Modes.md) — `content/Editor_Tab_Modes.md`
+- [Exif Tab](content/Exif_Tab/index.md) — `content/Exif_Tab/index.md`
+- [Exposure](content/Exposure/index.md) — `content/Exposure/index.md`
+- [Favorites Tab](content/Favorites_Tab/index.md) — `content/Favorites_Tab/index.md`
+- [File Browser Tab](content/File_Browser_Tab.md) — `content/File_Browser_Tab.md`
+- [Film Emulation](content/Film_Emulation.md) — `content/Film_Emulation.md`
+- [Film Negative](content/Film_Negative/index.md) — `content/Film_Negative/index.md`
+- [Film Simulation](content/Film_Simulation/index.md) — `content/Film_Simulation/index.md`
+- [Flat-Field](content/Flat-Field.md) — `content/Flat-Field.md`
+- [Flat Field](content/Flat_Field/index.md) — `content/Flat_Field/index.md`
+- [Forum](content/Forum/index.md) — `content/Forum/index.md`
+- [Framing](content/Framing/index.md) — `content/Framing/index.md`
+- [Gamma - Differential](content/Gamma_-_Differential/index.md) — `content/Gamma_-_Differential/index.md`
+- [Gamut Compression](content/Gamut_compression/index.md) — `content/Gamut_compression/index.md`
+- [General Comments About Some Toolbox Widgets](content/General_Comments_About_Some_Toolbox_Widgets/index.md) — `content/General_Comments_About_Some_Toolbox_Widgets/index.md`
+- [General Tab](content/General_Tab.md) — `content/General_Tab.md`
+- [Getting LCP lens profiles](content/Getting_LCP_lens_profiles.md) — `content/Getting_LCP_lens_profiles.md`
+- [Graduated Filter](content/Graduated_Filter/index.md) — `content/Graduated_Filter/index.md`
+- [HSV Equalizer](content/HSV_Equalizer/index.md) — `content/HSV_Equalizer/index.md`
+- [Haze Removal](content/Haze_Removal/index.md) — `content/Haze_Removal/index.md`
+- [How to Coverity](content/How_to_Coverity.md) — `content/How_to_Coverity.md`
+- [How to Obtain Nikon Profiles from NX2](content/How_to_Obtain_Nikon_Profiles_from_NX2.md) — `content/How_to_Obtain_Nikon_Profiles_from_NX2.md`
+- [How to PLAY RAW](content/How_to_PLAY_RAW.md) — `content/How_to_PLAY_RAW.md`
+- [How to convert raw formats to DNG](content/How_to_convert_raw_formats_to_DNG/index.md) — `content/How_to_convert_raw_formats_to_DNG/index.md`
+- [How to create DCP color profiles](content/How_to_create_DCP_color_profiles/index.md) — `content/How_to_create_DCP_color_profiles/index.md`
+- [How to create LCP profiles](content/How_to_create_LCP_profiles/index.md) — `content/How_to_create_LCP_profiles/index.md`
+- [How to create input DCP ICC profiles](content/How_to_create_input_DCP/ICC_profiles.md) — `content/How_to_create_input_DCP/ICC_profiles.md`
+- [How to extract and examine ICC profiles](content/How_to_extract_and_examine_ICC_profiles/index.md) — `content/How_to_extract_and_examine_ICC_profiles/index.md`
+- [How to fix crashes on startup](content/How_to_fix_crashes_on_startup/index.md) — `content/How_to_fix_crashes_on_startup/index.md`
+- [How to get LCP and DCP profiles](content/How_to_get_LCP_and_DCP_profiles/index.md) — `content/How_to_get_LCP_and_DCP_profiles/index.md`
+- [How to get LCP lens profiles](content/How_to_get_LCP_lens_profiles.md) — `content/How_to_get_LCP_lens_profiles.md`
+- [How to get Nikon ICM profiles](content/How_to_get_Nikon_ICM_profiles/index.md) — `content/How_to_get_Nikon_ICM_profiles/index.md`
+- [How to get Nikon ICM profiles from NX2](content/How_to_get_Nikon_ICM_profiles_from_NX2/index.md) — `content/How_to_get_Nikon_ICM_profiles_from_NX2/index.md`
+- [How to release RawTherapee](content/How_to_release_RawTherapee.md) — `content/How_to_release_RawTherapee.md`
+- [How to write useful bug reports](content/How_to_write_useful_bug_reports/index.md) — `content/How_to_write_useful_bug_reports/index.md`
+- [IPTC Tab](content/IPTC_Tab/index.md) — `content/IPTC_Tab/index.md`
+- [IRC](content/IRC/index.md) — `content/IRC/index.md`
+- [Image Processing Tab](content/Image_Processing_Tab.md) — `content/Image_Processing_Tab.md`
+- [Image file formats and compression](content/Image_file_formats_and_compression/index.md) — `content/Image_file_formats_and_compression/index.md`
+- [Impulse Noise Reduction](content/Impulse_Noise_Reduction/index.md) — `content/Impulse_Noise_Reduction/index.md`
+- [Lab Adjustments](content/Lab_Adjustments/index.md) — `content/Lab_Adjustments/index.md`
+- [Lens Geometry](content/Lens%20%26%20Geometry/index.md) — `content/Lens & Geometry/index.md`
+- [Linux](content/Linux/index.md) — `content/Linux/index.md`
+- [Linux GTK2](content/Linux_GTK2/index.md) — `content/Linux_GTK2/index.md`
+- [Local Contrast](content/Local_Contrast/index.md) — `content/Local_Contrast/index.md`
+- [Local Lab Controls](content/Local_Lab_Controls.md) — `content/Local_Lab_Controls.md`
+- [Local controls](content/Local_controls/index.md) — `content/Local_controls/index.md`
+- [MacOS](content/MacOS/index.md) — `content/MacOS/index.md`
+- [Making a Portable Installation](content/Making_a_Portable_Installation/index.md) — `content/Making_a_Portable_Installation/index.md`
+- [Metadata Copy Mode](content/Metadata_Copy_Mode/index.md) — `content/Metadata_Copy_Mode/index.md`
+- [Noise Reduction](content/Noise_Reduction/index.md) — `content/Noise_Reduction/index.md`
+- [OS X](content/OS_X/index.md) — `content/OS_X/index.md`
+- [Performance Tab](content/Performance_Tab.md) — `content/Performance_Tab.md`
+- [Preferences](content/Preferences/index.md) — `content/Preferences/index.md`
+- [Preprocessing](content/Preprocessing/index.md) — `content/Preprocessing/index.md`
+- [Preview Modes](content/Preview_Modes/index.md) — `content/Preview_Modes/index.md`
+- [Preview modes](content/Preview_modes.md) — `content/Preview_modes.md`
+- [Queue](content/Queue/index.md) — `content/Queue/index.md`
+- [RGB Curves](content/RGB_Curves/index.md) — `content/RGB_Curves/index.md`
+- [RGB and Lab](content/RGB_and_Lab/index.md) — `content/RGB_and_Lab/index.md`
+- [RTProfileSelector](content/RTProfileSelector/index.md) — `content/RTProfileSelector/index.md`
+- [RTbatch](content/RTbatch/index.md) — `content/RTbatch/index.md`
+- [RawPedia Book](content/RawPedia_Book.md) — `content/RawPedia_Book.md`
+- [Raw Black Points](content/Raw_Black_Points/index.md) — `content/Raw_Black_Points/index.md`
+- [Raw White Points](content/Raw_White_Points/index.md) — `content/Raw_White_Points/index.md`
+- [Raw White and Black Points](content/Raw_White_and_Black_Points.md) — `content/Raw_White_and_Black_Points.md`
+- [Rawtherapee Processing Challenge](content/Rawtherapee_Processing_Challenge_feedback.md) — `content/Rawtherapee_Processing_Challenge_feedback.md`
+- [Resize](content/Resize/index.md) — `content/Resize/index.md`
+- [Retinex](content/Retinex/index.md) — `content/Retinex/index.md`
+- [Saving](content/Saving/index.md) — `content/Saving/index.md`
+- [Saving Images](content/Saving_Images/index.md) — `content/Saving_Images/index.md`
+- [Scrollable Toolbar](content/Scrollable_Toolbar/index.md) — `content/Scrollable_Toolbar/index.md`
+- [Shadows Highlights](content/Shadows%20%26%20Highlights/index.md) — `content/Shadows & Highlights/index.md`
+- [Sharpening](content/Sharpening/index.md) — `content/Sharpening/index.md`
+- [Sidecar Files - Processing Profiles](content/Sidecar_Files_-_Processing_Profiles/index.md) — `content/Sidecar_Files_-_Processing_Profiles/index.md`
+- [Soft Light](content/Soft_Light/index.md) — `content/Soft_Light/index.md`
+- [Sounds Tab](content/Sounds_Tab.md) — `content/Sounds_Tab.md`
+- [Spot Removal](content/Spot_Removal/index.md) — `content/Spot_Removal/index.md`
+- [Supported Cameras](content/Supported_Cameras/index.md) — `content/Supported_Cameras/index.md`
+- [The Batch Queue](content/The_Batch_Queue/index.md) — `content/The_Batch_Queue/index.md`
+- [The File Browser Tab](content/The_File_Browser_Tab/index.md) — `content/The_File_Browser_Tab/index.md`
+- [The Floating Point Engine](content/The_Floating_Point_Engine/index.md) — `content/The_Floating_Point_Engine/index.md`
+- [The Image Editor Tab](content/The_Image_Editor_Tab/index.md) — `content/The_Image_Editor_Tab/index.md`
+- [Tone Mapping](content/Tone_Mapping/index.md) — `content/Tone_Mapping/index.md`
+- [Toolchain Pipeline](content/Toolchain_Pipeline/index.md) — `content/Toolchain_Pipeline/index.md`
+- [Translating RawPedia](content/Translating_RawPedia/index.md) — `content/Translating_RawPedia/index.md`
+- [Translating RawTherapee](content/Translating_RawTherapee/index.md) — `content/Translating_RawTherapee/index.md`
+- [Game Changer Tutorials](content/Tutorials/game_changer/_index.md) — `content/Tutorials/game_changer/_index.md`
+- [05. Mastery of Colours & Film Simulation](content/Tutorials/game_changer/film-simulation/index.md) — `content/Tutorials/game_changer/film-simulation/index.md`
+- [08. A Young Girl, A Noisy Image](content/Tutorials/game_changer/girl/index.md) — `content/Tutorials/game_changer/girl/index.md`
+- [01. Introduction to the \"Game changer\" Tutorials](content/Tutorials/game_changer/introduction/index.md) — `content/Tutorials/game_changer/introduction/index.md`
+- [04. Using LED's image](content/Tutorials/game_changer/led/index.md) — `content/Tutorials/game_changer/led/index.md`
+- [07. The Harvest Mouse](content/Tutorials/game_changer/mouse/index.md) — `content/Tutorials/game_changer/mouse/index.md`
+- [09. Pagodas](content/Tutorials/game_changer/pagodas/index.md) — `content/Tutorials/game_changer/pagodas/index.md`
+- [06. Processing Cliffs in Variable Lighting](content/Tutorials/game_changer/rocks/index.md) — `content/Tutorials/game_changer/rocks/index.md`
+- [02. Best Shadow & Highlight Techniques](content/Tutorials/game_changer/shadows-highlights/index.md) — `content/Tutorials/game_changer/shadows-highlights/index.md`
+- [03. How to process a Sunset](content/Tutorials/game_changer/sunset/index.md) — `content/Tutorials/game_changer/sunset/index.md`
+- [Unclipped](content/Unclipped/index.md) — `content/Unclipped/index.md`
+- [Vibrance](content/Vibrance/index.md) — `content/Vibrance/index.md`
+- [Vignetting Filter](content/Vignetting_Filter/index.md) — `content/Vignetting_Filter/index.md`
+- [Watermarking](content/Watermarking/index.md) — `content/Watermarking/index.md`
+- [Wavelet](content/Wavelet.md) — `content/Wavelet.md`
+- [Wavelet Levels](content/Wavelet_Levels/index.md) — `content/Wavelet_Levels/index.md`
+- [Waveletnew](content/Waveletnew/index.md) — `content/Waveletnew/index.md`
+- [Wavelets](content/Wavelets/index.md) — `content/Wavelets/index.md`
+- [Wavelets pv](content/Wavelets/pv.md) — `content/Wavelets/pv.md`
+- [Wayland](content/Wayland/index.md) — `content/Wayland/index.md`
+- [White Balance](content/White_Balance/index.md) — `content/White_Balance/index.md`
+- [Windows](content/Windows/index.md) — `content/Windows/index.md`
+- [Main Page](content/_index.md) — `content/_index.md`
+- [About Noise Reduction](content/about_noise_reduction/index.md) — `content/about_noise_reduction/index.md`
+- [Adding Support for New Raw Formats](content/adding_support_for_new_raw_formats/index.md) — `content/adding_support_for_new_raw_formats/index.md`
+- [Batch Adjustments - Sync](content/batch_adjustments_-_sync/index.md) — `content/batch_adjustments_-_sync/index.md`
+- [Bit Depth](content/bit_depth/index.md) — `content/bit_depth/index.md`
+- [Changes](content/changes.md) — `content/changes.md`
+- [Command-Line Options](content/command-line_options/index.md) — `content/command-line_options/index.md`
+- [Download](content/download/index.md) — `content/download/index.md`
+- [Edit Current Image in External Editor](content/edit_current_image_in_external_editor/index.md) — `content/edit_current_image_in_external_editor/index.md`
+- [Editor](content/editor/index.md) — `content/editor/index.md`
+- [Features](content/features/index.md) — `content/features/index.md`
+- [File Browser](content/file_browser/index.md) — `content/file_browser/index.md`
+- [File Paths](content/file_paths/index.md) — `content/file_paths/index.md`
+- [Getting Started](content/getting_started/index.md) — `content/getting_started/index.md`
+- [GIMP Plugin](content/gimp_plugin/index.md) — `content/gimp_plugin/index.md`
+- [ICC Profile Creator](content/icc_profile_creator/index.md) — `content/icc_profile_creator/index.md`
+- [Keyboard Shortcuts](content/keyboard_shortcuts/index.md) — `content/keyboard_shortcuts/index.md`
+- [Local Adjustments](content/local_adjustments/index.md) — `content/local_adjustments/index.md`
+
+## 来源与完整性
+
+- 官方仓库：[RawTherapee/RawPedia](https://github.com/RawTherapee/RawPedia)。
+- 分支：`master`；固定 Git tree：`e2c56c717192f6203ae652c4ae072ad1698bf4ad`。
+- 正文：154 个 `.md` 文件；均保留原始 UTF-8 字节、front matter、贡献者信息和 Hugo 语法。
+- 本地文件是原文资料，不是中文翻译；本次未下载手册插图、视频、配置样例等资源，也未运行 Hugo 渲染。部分原文链接和短代码需回到官方站点查看。
+- 每个文件的下载地址、Git blob SHA-1、SHA-256 和字节数见 [下载清单](../_sources/rawpedia-manifest.json)。
+- Windows 文件系统对大小写不敏感：上游两份 Nikon profiles 页面内容完全相同，仅保留一个本地文件，别名记录在清单中。
+- 排除了有明确语言后缀的译文、六份意大利语旧页面和编辑器锁文件；其余使用上游无语言后缀的正文。
+- 仓库未提供顶层 LICENSE；没有把 RawTherapee 软件的 GPL 许可擅自标到文档上，原文内的署名及授权说明保持不变。

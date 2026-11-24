@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { provider } from "../provider.js";
+import { deepseek } from "../providers/deepseek.js";
 
 // Mock all the AI SDK providers
 vi.mock("@ai-sdk/openai", () => ({
@@ -113,13 +114,29 @@ describe("provider", () => {
 
   it("should throw error for unsupported provider", () => {
     expect(() => provider("unsupported-provider")).toThrow(
-      "Unsupported provider: unsupported-provider. Available providers: openai, openai-compatible, anthropic, google, xai, mistral, deepinfra, bedrock, azure, fireworks, togetherai, openrouter",
+      "Unsupported provider: unsupported-provider. Available providers: openai, openai-compatible, anthropic, google, xai, mistral, deepinfra, bedrock, azure, fireworks, togetherai, openrouter, deepseek",
     );
   });
 
   it("should throw error for empty provider name", () => {
     expect(() => provider("")).toThrow(
-      "Unsupported provider: . Available providers: openai, openai-compatible, anthropic, google, xai, mistral, deepinfra, bedrock, azure, fireworks, togetherai, openrouter",
+      "Unsupported provider: . Available providers: openai, openai-compatible, anthropic, google, xai, mistral, deepinfra, bedrock, azure, fireworks, togetherai, openrouter, deepseek",
     );
+  });
+
+  it("routes deepseek to its dedicated official adapter", () => {
+    expect(provider("deepseek")).toBe(deepseek);
+  });
+
+  it("requires a separate DeepSeek key instead of reusing an OpenAI key", () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    vi.stubEnv("OPENAI_API_KEY", "unrelated-openai-key");
+    try {
+      expect(() => provider("deepseek")("deepseek-flash")).toThrow(
+        "DeepSeek: set DEEPSEEK_API_KEY before using this provider.",
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

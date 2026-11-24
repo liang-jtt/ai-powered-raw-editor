@@ -3,6 +3,7 @@
 export type ImageFormat = "jpeg" | "tiff" | "png";
 export type TiffCompression = "z" | "none";
 export type BitDepth = 8 | 16;
+export type PromptVersion = "v1" | "v2";
 
 export interface PreviewImageParameters {
   inputPath: string;
@@ -28,6 +29,8 @@ export interface P3GenerationParameters {
   keepPreview?: boolean;
   prompt?: string;
   preset?: string;
+  promptVersion?: PromptVersion;
+  referenceId?: string;
   sections?: string[];
   previewQuality?: number;
   previewFormat?: "jpeg" | "png";
@@ -55,6 +58,8 @@ export interface GenerationResult {
   evaluationImagePath: string;
   generationIndex: number;
   success: boolean;
+  requestPath?: string;
+  responsePath?: string;
 }
 
 export interface MultiGenerationResult {
