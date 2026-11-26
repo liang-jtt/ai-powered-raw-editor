@@ -374,7 +374,7 @@ void yargs(hideBin(process.argv))
             "Output file path (defaults to input.pp3 or input_processed.jpg)",
           type: "string",
         })
-        .option("review", {type:"boolean", describe:"Review overall tone/color in up to 3 calls; --output sets a unique run folder prefix. Default output: selected PP3 and small JPEG."})
+        .option("review", {type:"boolean", describe:"Adjust overall tone sequentially with up to 3 edits; --output sets a unique run folder prefix. Default output: selected PP3 and small JPEG."})
         .option("full-size", {type:"boolean", describe:"Export one full-size winner JPEG in review mode"})
         .option("pp3-only", {
           describe: "Only generate PP3 file without processing the image",

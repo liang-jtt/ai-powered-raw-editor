@@ -68,10 +68,10 @@ function reply(action: string, base: string, changes?: string) {
   });
 }
 
-it("reviews baseline and rendered A, edits the selected parent, and can choose A over B", async () => {
+it("applies three successive edits and exports the third render", async () => {
   reply("edit", "original", "[Exposure]\nCompensation=0.3");
   reply("edit", "A", "[Exposure]\nCompensation=0.6");
-  reply("keep", "A");
+  reply("edit", "B", "[Exposure]\nCompensation=0.9");
   await run();
   expect(
     ask.mock.calls.map(
@@ -80,28 +80,35 @@ it("reviews baseline and rendered A, edits the selected parent, and can choose A
           (part: { type: string }) => part.type === "image",
         ).length,
     ),
-  ).toEqual([1, 2, 3]);
+  ).toEqual([1, 1, 1]);
   expect(JSON.stringify(ask.mock.calls[1][0].messages)).toContain(
     "Compensation=0.3",
   );
   const { record, files, profile } = await results();
-  expect(record.selected).toBe("A");
-  expect(profile).toContain("Compensation=0.3");
+  expect(record.selected).toBe("C");
+  expect(profile).toContain("Compensation=0.9");
   expect(files.filter((f) => f.endsWith(".jpg"))).toEqual([
     "selected-preview.jpg",
   ]);
 });
 it("skips identical edits and allows early acceptance", async () => {
   reply("edit", "original", "[Exposure]\nCompensation=0");
-  reply("keep", "original");
+
   await run();
-  expect(ask).toHaveBeenCalledTimes(2);
+  expect(ask).toHaveBeenCalledTimes(1);
   expect((await results()).record.versions).toHaveLength(1);
 });
-it("retains the accepted parent if the final review fails", async () => {
+it("rejects rollback and preserves the latest render", async () => {
   reply("edit", "original", "[Exposure]\nCompensation=0.2");
   reply("edit", "original", "[Exposure]\nCompensation=0.6");
-  ask.mockRejectedValueOnce(new Error("offline"));
-  await expect(run()).rejects.toThrow("kept original");
-  expect((await results()).profile).toContain("Compensation=0\n");
+
+  await expect(run()).rejects.toThrow("kept A");
+  expect((await results()).profile).toContain("Compensation=0.2");
+});
+
+it("stops immediately when the current tone is acceptable", async () => {
+  reply("keep", "original");
+  await run();
+  expect(ask).toHaveBeenCalledTimes(1);
+  expect((await results()).record.selected).toBe("original");
 });

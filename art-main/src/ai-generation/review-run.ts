@@ -6,17 +6,16 @@ import { generateText, type UserContent } from "ai";
 import { z } from "zod";
 import { handleProviderSetup } from "../utils/ai-provider.js";
 import { analyzePreparedViewer, formatViewerForAI } from "../viewer/index.js";
-import { getReviewStageGuidance } from "../prompts-v2.js";
+import { getToneReviewGuidance } from "../prompts-v2.js";
 import { splitPP3ContentBySections } from "../pp3-sections/section-parser.js";
 import { localGeometryProblem } from "../pp3-sections/local-adjustments.js";
 import { applyAIResponse } from "./ai-processor.js";
 import { parseDirectSectionChanges } from "../pp3-parser.js";
 import { convertDngToImageWithPP3 } from "../raw-therapee-wrap.js";
 
-type Stage = "standardize" | "clear" | "select";
 const decisionSchema = z.object({
   action: z.enum(["keep", "edit"]),
-  base: z.enum(["original", "A", "B"]),
+  base: z.enum(["original", "A", "B", "C"]),
   reason: z.string().trim().min(1),
   changes: z.string().optional(),
 });
@@ -100,19 +99,18 @@ async function preview(
 
 export function parseReviewDecision(
   raw: string,
-  stage: Stage,
-  available: string[],
+  current: Id,
 ) {
   const json = raw
     .trim()
     .replace(/^\x60\x60\x60(?:json)?\s*/i, "")
     .replace(/\s*\x60\x60\x60$/, "");
   const decision = decisionSchema.parse(JSON.parse(json));
-  if (!available.includes(decision.base))
-    throw new Error("Selected an unavailable preview");
+  if (decision.base !== current)
+    throw new Error("Each edit must use the current preview");
   if (
     decision.action === "edit" &&
-    (stage === "select" || !decision.changes?.trim())
+    !decision.changes?.trim()
   ) {
     throw new Error("Invalid edit for this review stage");
   }
@@ -136,54 +134,30 @@ export async function runReview(options: Options) {
   let selected = original;
   let stopReason = "";
   let failure: string | undefined;
-  const stages: Stage[] = ["standardize", "clear", "select"];
-  for (const stage of stages) {
+  const guidance = getToneReviewGuidance(options.sections, options.referenceId);
+  for (const id of ["A", "B", "C"] as const) {
+    const stage = "tone-" + id;
     try {
-      const guidance = getReviewStageGuidance(
-        stage,
-        options.sections,
-        options.referenceId,
-      );
       const instruction = [
         guidance,
-        ...(options.goal?.trim() ? ["本张照片的用户目标：" + options.goal.trim(), "在风格评估和最终选图时，对照实际预览逐项检查用户目标。"] : []),
-        stage === "standardize"
-          ? "本轮只做基础显影。基础已足够可信时可 keep，随后进入风格评估。"
-          : stage === "clear"
-            ? "比较基准与当前预览。先选较好的已有版本作为 base。目标已满足可 keep 并结束；仍有具体可见问题才 edit。"
-            : "本轮只能 keep。",
-        "只返回 JSON 对象。action 为 keep 或 edit；base 是所附图片标签；reason 用中文写判断、具体变化与保护目标；仅 edit 时 changes 填含章节标题和 Key=Value 的 INI 字符串。",
+        options.goal?.trim() ? "本张照片的临时目标（仅用于判断影调）：" + options.goal.trim() : "",
+        "当前版本：" + selected.id + "。只评价这张实际预览的影调。若明暗关系已符合场景，直接 keep 结束；否则只为一个明确问题提出一步调整。",
+        "只返回 JSON 对象。action 为 keep 或 edit，base 填当前版本标签，reason 用中文写画面位置、对应测量、判断及预计变化。仅 edit 时 changes 填含章节标题和 Key=Value 的 INI 字符串。",
+      ].filter(Boolean).join("\n");
+      const previous = await fs.readFile(selected.profile, "utf8");
+      const sections = splitPP3ContentBySections(previous, options.sections).includedSections;
+      const label = [
+        selected.id, selected.note, selected.report, ...sections,
+        localGeometryProblem(previous) ? "当前几何变换不支持局部编辑。" : "",
       ].join("\n");
       const content: Exclude<UserContent, string> = [
         { type: "text", text: instruction },
+        { type: "text", text: label },
+        { type: "image", image: await fs.readFile(selected.jpeg, "base64"), mediaType: "image/jpeg" },
       ];
-      const labels: string[] = [];
-      for (const version of versions) {
-        const pp3 = await fs.readFile(version.profile, "utf8");
-        const sections = splitPP3ContentBySections(
-          pp3,
-          options.sections,
-        ).includedSections;
-        const label = [
-          version.id,
-          version.note,
-          version.report,
-          stage === "select" ? "" : sections.join("\n"),
-          localGeometryProblem(pp3) ? "当前几何变换不支持局部编辑。" : "",
-        ].join("\n");
-        labels.push(label);
-        content.push(
-          { type: "text", text: label },
-          {
-            type: "image",
-            image: await fs.readFile(version.jpeg, "base64"),
-            mediaType: "image/jpeg",
-          },
-        );
-      }
       await fs.writeFile(
         path.join(dir, stage + ".request.txt"),
-        [instruction, ...labels].join("\n"),
+        [instruction, label].join("\n"),
       );
       const response = await generateText({
         model,
@@ -194,18 +168,9 @@ export async function runReview(options: Options) {
         path.join(dir, stage + ".response.txt"),
         response.text,
       );
-      const decision = parseReviewDecision(
-        response.text,
-        stage,
-        versions.map((v) => v.id),
-      );
-      selected = versions.find((v) => v.id === decision.base)!;
+      const decision = parseReviewDecision(response.text, selected.id);
       stopReason = decision.reason;
-      if (decision.action === "keep") {
-        if (stage === "standardize") continue;
-        break;
-      }
-      const previous = await fs.readFile(selected.profile, "utf8");
+      if (decision.action === "keep") break;
       const edits = parseDirectSectionChanges(decision.changes!);
       if (
         !edits.length ||
@@ -221,13 +186,10 @@ export async function runReview(options: Options) {
       );
       const actual = profileDelta(previous, next);
       if (!actual.length) {
-        if (stage === "standardize") continue;
         stopReason = "参数没有变化";
         break;
       }
-      const id = stage === "standardize" ? "A" : "B";
-      versions.push(
-        await preview(
+      selected = await preview(
           options,
           id,
           next,
@@ -236,8 +198,9 @@ export async function runReview(options: Options) {
             decision.reason +
             "\n实际参数变化：\n" +
             actual.join("\n"),
-        ),
-      );
+        );
+      versions.push(selected);
+      if (id === "C") stopReason = "已完成三次修改，交付第三次渲染结果";
     } catch (error) {
       failure = error instanceof Error ? error.message : String(error);
       stopReason = stage + " failed; kept " + selected.id;
@@ -247,7 +210,7 @@ export async function runReview(options: Options) {
   await fs.copyFile(selected.profile, path.join(dir, "selected.pp3"));
   await fs.copyFile(selected.jpeg, path.join(dir, "selected-preview.jpg"));
   if (!options.keepPreview) {
-    for (const id of ["original", "A", "B"])
+    for (const id of ["original", "A", "B", "C"])
       await fs.rm(path.join(dir, id + ".jpg"), { force: true });
   }
   await fs.writeFile(

@@ -45,15 +45,13 @@ function readCatalogReference(referenceId?: string): string {
   return `知识库参考条目（darkroom-finish，原始 JSON）：\n${JSON.stringify(entry)}`;
 }
 
-const REVIEW_CRITERIA = `根据照片的光线和当前风格目标比较实际预览，选出整体效果最好的已有版本，基准图也可以入选。
-在 reason 中指出画面中哪一处最能支持这个选择，并检查其他重要部分是否因此变差。分别说明所选版本的优势，以及它距离目标还有什么可见差距。若没有明显差距，如实说明。若提供了本张照片的临时目标，优先核对该目标。`;
-
-export function getReviewStageGuidance(stage: "standardize" | "clear" | "select", sections: string[], referenceId?: string) {
-  if (stage === "select") return REVIEW_CRITERIA;
-  const method = stage === "standardize"
-    ? STANDARDIZATION_METHOD
-    : CLEAR_OBJECTIVE + "\n" + readCatalogReference(referenceId) + "\n" + REVIEW_CRITERIA + "\n只有能指出下一轮值得修正的问题和预计可见的改善时才继续调整。";
-  return method + "\n仅依据当前预览判断。说明具体视觉目标及应保护的关系，只使用本次开放的 PP3 字段。字段值为最终绝对值。\n" + getParameterRangesForSections(sections);
+export function getToneReviewGuidance(sections: string[], referenceId?: string) {
+  return [
+    "本轮目标是建立符合现场光线的整体影调。先看实际预览里主要受光面与邻近阴影是否分得开，再用直方图核对暗部、中间调和亮部的分布。指出发灰发生在哪里，再决定调整哪个亮度范围。保留自然雾气、高调雪景、低调和剪影。直方图没有固定达标形状，不必把两端拉到 0 和 255。每次只解决一个影调问题，检查其他亮暗区域的细节。个性化风格调色留待后续。",
+    "知识库仅供选择与当前影调问题有关的方法。使用当前开放的 PP3 字段，并给出最终绝对值。",
+    readCatalogReference(referenceId),
+    getParameterRangesForSections(sections),
+  ].join("\n");
 }
 
 export function getV2Prompt(

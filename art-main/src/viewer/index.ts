@@ -198,7 +198,33 @@ export async function analyzePreparedViewer(
   return report;
 }
 
+function formatHistogram(scope: string, result: Result): string {
+  const histogram = result.data?.histogram_summary;
+  if (!result.ok || !histogram) return "";
+  const pixels = result.data!.pixel_count;
+  const percent = (count: number) => {
+    const value = (100 * count) / pixels;
+    return value > 0 && value < 0.01 ? "<0.01%" : `${Number(value.toFixed(2))}%`;
+  };
+  const bands = Object.entries<number>(histogram.gray_band_counts)
+    .map(([band, count]) => `${band}：${percent(count)}`).join("｜");
+  const endpoints = Object.entries({red: "红", green: "绿", blue: "蓝"})
+    .map(([key, label]) => {
+      const channel = histogram.channel_endpoint_counts[key];
+      return `${label} 0：${percent(channel.at_0)}、255：${percent(channel.at_255)}`;
+    }).join("｜");
+  return `预览直方图｜${scope}｜8 位 sRGB，加权灰度 0–255
+灰度区间是预览从暗到亮的五档；百分比是各档占本次测量像素的比例。P0.5/P99.5 是灰度排序后最暗/最亮 0.5% 的边界，单位为灰度级。通道端点记录各颜色分量达到 0 或 255 的像素比例，仅反映渲染预览。
+灰度区间与像素占比：${bands}
+暗端 P0.5：${Number(histogram.p0_5.toFixed(2))}｜亮端 P99.5：${Number(histogram.p99_5.toFixed(2))}
+通道端点（占本测量区域像素）：${endpoints}`;
+}
+
 export function formatViewerForAI(report: ViewerReport): string {
+  const summaries = [
+    formatHistogram("整图", report.color),
+    ...report.regions.map(({name, result}) => formatHistogram(name, result)),
+  ].filter(Boolean);
   return `VIEWER MEASUREMENTS AND FIELD DEFINITIONS
 lab_mean: [L*, a*, b*] average; L* is lightness, positive a* is redward and negative greenward, positive b* is yellowward and negative blueward.
 lab_std: standard deviation of those three components.
@@ -207,6 +233,7 @@ hsv_saturation_mean / hsv_saturation_p95: mean and 95th-percentile HSV saturatio
 channel_endpoints: proportions of pixels with any/all RGB channels at 0 or 255 in the rendered preview.
 ICAA score: predicted color-aesthetic rating; overall_score: predicted overall-aesthetic rating. Both use the original rating divided by 10. scores_10 restores the ten-point scale.
 region: measured rectangle in analysis-image pixels; an empty regions list means whole-image analysis only.
+测量说明：Lab L* 在 0–100 间表示感知明度，与 0–255 的加权灰度量程不同。lab_std 表示区域内数值的分散程度，不记录亮暗的位置。HSV 饱和度越接近 1，颜色越饱和。ICAA 评分是模型的审美估计，不能单独判断曝光或发灰。
 ok/error: backend execution status.
-${JSON.stringify(report, (key, value) => (key === "limitations" ? undefined : value), 2)}`;
+${summaries.length ? summaries.join("\n") + "\n" : ""}${JSON.stringify(report, (key, value) => (key === "limitations" || key === "histogram_summary" ? undefined : value), 2)}`;
 }

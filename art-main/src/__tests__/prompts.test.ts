@@ -5,7 +5,7 @@ import {
   PROMPTS,
 } from "../prompts.js";
 import { DEFAULT_EDITABLE_SECTIONS } from "../constants.js";
-import { getReviewStageGuidance } from "../prompts-v2.js";
+import { getToneReviewGuidance } from "../prompts-v2.js";
 
 it("delivers a field reference for every default review section", () => {
   for (const section of DEFAULT_EDITABLE_SECTIONS) {
@@ -13,7 +13,7 @@ it("delivers a field reference for every default review section", () => {
     expect(reference).toContain(`[${section}]`);
     expect(reference).toMatch(/^- \w+/m);
   }
-  const guidance = getReviewStageGuidance("standardize", DEFAULT_EDITABLE_SECTIONS);
+  const guidance = getToneReviewGuidance(DEFAULT_EDITABLE_SECTIONS);
   for (const field of ["CurveMode2", "Redlow", "Band4", "LumaMode", "EdgedetectionRadius", "HalocontrolEnabled", "HalocontrolAmount"]) {
     expect(guidance).toContain(field);
   }

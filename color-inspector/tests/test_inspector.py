@@ -29,6 +29,16 @@ class InspectorTests(unittest.TestCase):
         from color_inspector import analyze_image, compare_images
         return analyze_image, compare_images
 
+    def test_histogram_for_whole_preview_and_crop(self):
+        path = self.save('bands.png', [[[v, v, v] for v in (0, 51, 102, 153, 204)] + [[255, 0, 0]]])
+        analyze, _ = self.api()
+        whole = analyze(path)['histogram_summary']
+        self.assertEqual(list(whole['gray_band_counts'].values()), [1, 2, 1, 1, 1])
+        crop = analyze(path, dict(x=5, y=0, width=1, height=1))['histogram_summary']
+        self.assertEqual((crop['p0_5'], crop['p99_5']), (54, 54))
+        self.assertEqual(crop['channel_endpoint_counts']['red'], {'at_0': 0, 'at_255': 1})
+        self.assertEqual(crop['channel_endpoint_counts']['green'], {'at_0': 1, 'at_255': 0})
+
     def invoke(self, request):
         return subprocess.run(
             [sys.executable, str(ROOT / 'cli.py')], input=json.dumps(request),

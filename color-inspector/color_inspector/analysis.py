@@ -7,6 +7,8 @@ import numpy as np
 from PIL import Image, ImageCms, ImageOps
 from skimage.color import deltaE_ciede2000, rgb2hsv, rgb2lab
 
+from .histogram import summarize_histogram
+
 
 def _read(image_path):
     if not isinstance(image_path, (str, Path)) or not str(image_path):
@@ -64,6 +66,7 @@ def _crop(pixels, region):
 
 def _summarize(pixels, metadata, region):
     selected, bounds = _crop(pixels, region)
+    histogram = summarize_histogram(selected)
     selected = selected.astype(np.float64) / 255.0
     lab = rgb2lab(selected)
     hsv = rgb2hsv(selected)
@@ -73,6 +76,7 @@ def _summarize(pixels, metadata, region):
         **metadata,
         'image_size': {'width': pixels.shape[1], 'height': pixels.shape[0]},
         'region': bounds,
+        'histogram_summary': histogram,
         'pixel_count': int(selected.shape[0] * selected.shape[1]),
         'lab_mean': np.mean(lab, axis=(0, 1)).tolist(),
         'lab_std': np.std(lab, axis=(0, 1)).tolist(),
