@@ -54,8 +54,88 @@ class InspectorTests(unittest.TestCase):
         self.assertAlmostEqual(report['lab_mean'][1], 0, places=2)
         self.assertAlmostEqual(report['lab_mean'][2], 0, places=2)
         self.assertEqual(report['hsv_saturation_mean'], 0)
+        self.assertIsNone(report['weighted_hue']['hsv_circular_mean_deg'])
+        self.assertIsNone(report['mean_rgb_hsv']['hue_deg'])
+        self.assertEqual(report['mean_rgb_hsv']['saturation'], 0)
         self.assertEqual(report['color_management']['source'], 'assumed_srgb')
         json.dumps(report, allow_nan=False)
+
+    def test_global_hues_measure_different_properties(self):
+        from color_inspector.analysis import query_regions
+        analyze, _ = self.api()
+        path = self.save('mixed.png', [[[255, 0, 0], [0, 255, 191]]])
+        report = analyze(path)
+        rect = dict(x=0, y=0, width=2, height=1, select=['hue'])
+        queried = query_regions(path, report['image_sha256'], report['image_size'], [rect])
+        self.assertEqual(report['weighted_hue'], queried['regions'][0]['hue'])
+        self.assertAlmostEqual(report['weighted_hue']['hsv_circular_mean_deg'], 82.47, places=2)
+        self.assertAlmostEqual(report['mean_rgb_hsv']['hue_deg'], 60)
+        self.assertAlmostEqual(report['mean_rgb_hsv']['saturation'], 64/255)
+        self.assertAlmostEqual(report['hsv_saturation_mean'], 1)
+
+    def test_selective_queries_bind_to_global_pixels_and_isolate_rectangles(self):
+        analyze, _ = self.api()
+        path = self.save('彩色.png', [[[255, 0, 0], [128, 128, 128]]])
+        global_report = analyze(path)
+        bounds = dict(x=0, y=0, width=1, height=1)
+        request = dict(operation='query_regions', image_path=path,
+                       image_sha256=global_report['image_sha256'], image_size=global_report['image_size'],
+                       regions=[dict(bounds, select=['lab', 'saturation']),
+                                dict(bounds, x=2, select=['lab']),
+                                dict(bounds, name='红', select=['gray_histogram', 'channel_endpoints'])])
+        reply = json.loads(self.invoke(request).stdout)
+        self.assertTrue(reply['ok'])
+        color, invalid, histogram = reply['data']['regions']
+        expected = analyze(path, bounds)
+        self.assertEqual(color['lab']['lab_mean'], expected['lab_mean'])
+        self.assertEqual(color['saturation']['hsv_saturation_mean'], 1)
+        self.assertNotIn('gray_histogram', color)
+        self.assertFalse(invalid['ok'])
+        self.assertNotIn('lab', histogram)
+        self.assertEqual(histogram['gray_histogram']['gray_band_ratios']['51–101'], 1)
+        self.assertEqual(histogram['channel_endpoints']['ratios']['red']['at_255'], 1)
+        self.save('彩色.png', [[[0, 255, 0], [128, 128, 128]]])
+        self.assertFalse(json.loads(self.invoke(request).stdout)['ok'])
+
+    def test_chroma_weighted_hue_and_lightness(self):
+        from color_inspector.analysis import query_regions
+        from unittest.mock import patch
+        analyze, _ = self.api()
+        for pixels, angle, concentration, ratio in [
+            ([(255, 0, 0)], 0, 1, 1), ([(0, 255, 0)], 120, 1, 1),
+            ([(0, 0, 255)], 240, 1, 1), ([(120, 120, 120)], None, None, 0),
+            ([(200, 200, 199)], 60, 1, 0), ([(7, 0, 0), (8, 0, 0)], 0, 1, .5),
+            ([(255, 0, 4), (255, 4, 0)], 0, 1, 1),
+            ([(255, 0, 0), (0, 255, 255)], None, 0, 1),
+            ([(0, 255, 0), (0, 0, 255)], 180, .5, 1),
+            ([(100, 110, 100), (0, 0, 100)], 234.7913, .867, 1),
+            ([(100, 100, 100)] * 24 + [(0, 0, 255)], 240, 1, .04),
+        ]:
+            with self.subTest(pixels=pixels):
+                path = self.save('hue.png', [pixels])
+                report = analyze(path)
+                rect = dict(x=0, y=0, width=len(pixels), height=1)
+                args = (path, report['image_sha256'], report['image_size'])
+                with patch('color_inspector.polar_stats.REPORT_CHROMA_8BIT', 8):
+                    row = query_regions(*args, [dict(rect, select=['hue','lightness'])])['regions'][0]
+                hue = row['hue']
+                if angle is None:
+                    self.assertIsNone(hue['hsv_circular_mean_deg'])
+                else:
+                    actual = hue['hsv_circular_mean_deg']
+                    self.assertTrue(0 <= actual < 360)
+                    self.assertAlmostEqual((actual-angle+180) % 360-180, 0, delta=.001)
+                if concentration is None:
+                    self.assertIsNone(hue['concentration'])
+                else:
+                    self.assertAlmostEqual(hue['concentration'], concentration, delta=.001)
+                self.assertAlmostEqual(hue['valid_pixel_ratio'], ratio)
+                self.assertAlmostEqual(row['lightness']['span'], row['lightness']['p95']-row['lightness']['p05'])
+                with patch('color_inspector.polar_stats.REPORT_CHROMA_8BIT', 12):
+                    other = query_regions(*args, [dict(rect, select=['hue'])])['regions'][0]
+                self.assertNotIn('lightness', other)
+                for key in ('hsv_circular_mean_deg', 'concentration'):
+                    self.assertEqual(hue[key], other['hue'][key])
 
     def test_identical_images_have_zero_delta(self):
         _, compare = self.api()

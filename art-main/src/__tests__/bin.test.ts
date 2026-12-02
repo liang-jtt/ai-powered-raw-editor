@@ -3,6 +3,7 @@ import path from "node:path";
 import fs from "node:fs";
 
 // Mock only external dependencies
+vi.mock("../viewer/index.js", () => ({ analyzeViewer: vi.fn() }));
 vi.mock("../raw-therapee-wrap.js", () => ({
   convertDngToImageWithPP3: vi.fn(),
 }));

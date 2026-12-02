@@ -1,53 +1,14 @@
 """Color measurements. Ratios describe rendered pixels, not RAW sensor data."""
 
-import io
-from pathlib import Path
+
+import hashlib
 
 import numpy as np
-from PIL import Image, ImageCms, ImageOps
 from skimage.color import deltaE_ciede2000, rgb2hsv, rgb2lab
 
-from .histogram import summarize_histogram
-
-
-def _read(image_path):
-    if not isinstance(image_path, (str, Path)) or not str(image_path):
-        raise ValueError('image path must be a non-empty string or Path')
-    path = Path(image_path).expanduser().absolute()
-    with path.open('rb') as stream:
-        header = stream.read(26)
-    if header.startswith(b'\x89PNG\r\n\x1a\n') and header[24:25] != b'\x08':
-        raise ValueError('only 8-bit PNG is supported; render an 8-bit sRGB preview')
-    with Image.open(path) as opened:
-        if opened.format not in ('PNG', 'JPEG') or opened.mode not in ('RGB', 'RGBA'):
-            raise ValueError('expected an 8-bit RGB PNG/JPEG preview, not RAW, palette, or grayscale')
-        if getattr(opened, 'n_frames', 1) != 1:
-            raise ValueError('animated images are not supported')
-        icc = opened.info.get('icc_profile')
-        image = ImageOps.exif_transpose(opened)
-        if image.mode == 'RGBA' or 'transparency' in opened.info:
-            alpha = np.asarray(image.convert('RGBA'))[:, :, 3]
-            if np.any(alpha != 255):
-                raise ValueError('transparent pixels are not supported; composite onto an explicit background first')
-        image = image.convert('RGB')
-        if icc:
-            try:
-                image = ImageCms.profileToProfile(
-                    image, ImageCms.ImageCmsProfile(io.BytesIO(icc)),
-                    ImageCms.createProfile('sRGB'), outputMode='RGB',
-                )
-            except (ImageCms.PyCMSError, OSError, ValueError) as exc:
-                raise ValueError('invalid or unsupported embedded ICC profile') from exc
-        pixels = np.asarray(image, dtype=np.uint8)
-    return pixels, {
-        'image_path': str(path),
-        'color_management': {
-            'working_space': 'sRGB',
-            'source': 'embedded_icc' if icc else 'assumed_srgb',
-            'measurement_bit_depth': 8,
-            'exif_orientation_applied': True,
-        },
-    }
+from .histogram import endpoint_counts, gray_histogram, summarize_histogram
+from .preview import read_preview as _read
+from .polar_stats import lightness_stats, weighted_hue
 
 
 def _crop(pixels, region):
@@ -64,13 +25,32 @@ def _crop(pixels, region):
     return pixels[y:y + h, x:x + w], dict(region)
 
 
+def _lab_stats(lab):
+    return {'lab_mean': lab.mean(axis=(0, 1)).tolist(), 'lab_std': lab.std(axis=(0, 1)).tolist()}
+
+
+def _saturation(hsv):
+    saturation = hsv[:, :, 1]
+    return {'hsv_saturation_mean': float(saturation.mean()),
+            'hsv_saturation_p95': float(np.percentile(saturation, 95))}
+
+
+def _endpoint_ratios(rgb):
+    low, high = rgb == 0, rgb == 255
+    return {
+        'any_channel_at_min_ratio': float(np.any(low, axis=2).mean()),
+        'any_channel_at_max_ratio': float(np.any(high, axis=2).mean()),
+        'all_channels_at_min_ratio': float(np.all(low, axis=2).mean()),
+        'all_channels_at_max_ratio': float(np.all(high, axis=2).mean()),
+    }
+
+
 def _summarize(pixels, metadata, region):
     selected, bounds = _crop(pixels, region)
     histogram = summarize_histogram(selected)
-    selected = selected.astype(np.float64) / 255.0
+    endpoints = _endpoint_ratios(selected)
     lab = rgb2lab(selected)
     hsv = rgb2hsv(selected)
-    low, high = selected == 0, selected == 1
     report = {
         'schema_version': '1.0',
         **metadata,
@@ -78,19 +58,12 @@ def _summarize(pixels, metadata, region):
         'region': bounds,
         'histogram_summary': histogram,
         'pixel_count': int(selected.shape[0] * selected.shape[1]),
-        'lab_mean': np.mean(lab, axis=(0, 1)).tolist(),
-        'lab_std': np.std(lab, axis=(0, 1)).tolist(),
+        **_lab_stats(lab),
         'lightness_percentiles': dict(zip(
             ['p05', 'p50', 'p95'], np.percentile(lab[:, :, 0], [5, 50, 95]).tolist(),
         )),
-        'hsv_saturation_mean': float(hsv[:, :, 1].mean()),
-        'hsv_saturation_p95': float(np.percentile(hsv[:, :, 1], 95)),
-        'channel_endpoints': {
-            'any_channel_at_min_ratio': float(np.any(low, axis=2).mean()),
-            'any_channel_at_max_ratio': float(np.any(high, axis=2).mean()),
-            'all_channels_at_min_ratio': float(np.all(low, axis=2).mean()),
-            'all_channels_at_max_ratio': float(np.all(high, axis=2).mean()),
-        },
+        **_saturation(hsv),
+        'channel_endpoints': endpoints,
         'limitations': [
             'Measurements only: no aesthetic score or automatic pass/fail.',
             'A region is not automatically identified as skin or a neutral surface.',
@@ -98,6 +71,13 @@ def _summarize(pixels, metadata, region):
             'Untagged images are assumed sRGB; other encodings must be converted first.',
         ],
     }
+    if region is None:
+        report['weighted_hue'] = weighted_hue(selected, hsv[:, :, 0])
+        # Average encoded sRGB channels before conversion; keep fractional means.
+        mean_rgb = selected.mean(axis=(0, 1)) / 255
+        h, s, v = rgb2hsv(mean_rgb)
+        report['mean_rgb_hsv'] = dict(hue_deg=float(h * 360) % 360 if s > 0 else None,
+                                      saturation=float(s), value=float(v))
     return report, lab
 
 
@@ -105,7 +85,58 @@ def analyze_image(image_path, region=None):
     """Analyze a rendered preview, optionally within a pixel rectangle."""
     pixels, metadata = _read(image_path)
     report, _ = _summarize(pixels, metadata, region)
+    if region is None:
+        report['image_sha256'] = hashlib.sha256(pixels.tobytes()).hexdigest()
     return report
+
+
+def query_regions(image_path, image_sha256, image_size, regions):
+    pixels, _ = _read(image_path)
+    height, width = pixels.shape[:2]
+    if image_size != {'width': width, 'height': height} or hashlib.sha256(pixels.tobytes()).hexdigest() != image_sha256:
+        raise ValueError('preview differs from the global color measurement')
+    if not isinstance(regions, list) or not regions:
+        raise ValueError('expected one or more rectangles')
+    rows = []
+    for region in regions:
+        try:
+            if not isinstance(region, dict):
+                raise ValueError('expected a rectangle')
+            crop, bounds = _crop(pixels, {k: region.get(k) for k in ('x', 'y', 'width', 'height')})
+            select = region.get('select')
+            if not isinstance(select, list) or not select or not all(
+                k in ('lab', 'hue', 'lightness', 'saturation', 'gray_histogram', 'channel_endpoints') for k in select
+            ):
+                raise ValueError('select one or more supported color measurements')
+            row = dict(ok=True, region=bounds, pixel_count=crop.shape[0] * crop.shape[1])
+            if 'name' in region:
+                row['name'] = region['name']
+            if 'lab' in select or 'lightness' in select:
+                lab = rgb2lab(crop)
+                if 'lab' in select:
+                    row['lab'] = _lab_stats(lab)
+                if 'lightness' in select:
+                    row['lightness'] = lightness_stats(lab)
+            if 'saturation' in select or 'hue' in select:
+                hsv = rgb2hsv(crop)
+                if 'saturation' in select:
+                    row['saturation'] = _saturation(hsv)
+                if 'hue' in select:
+                    row['hue'] = weighted_hue(crop, hsv[:, :, 0])
+            if 'gray_histogram' in select:
+                histogram = gray_histogram(crop)
+                histogram['gray_band_ratios'] = {band: count / row['pixel_count']
+                                                  for band, count in histogram['gray_band_counts'].items()}
+                row['gray_histogram'] = histogram
+            if 'channel_endpoints' in select:
+                counts = endpoint_counts(crop)
+                ratios = {channel: {edge: count / row['pixel_count'] for edge, count in ends.items()}
+                          for channel, ends in counts.items()}
+                row['channel_endpoints'] = {'counts': counts, 'ratios': ratios, **_endpoint_ratios(crop)}
+            rows.append(row)
+        except ValueError as error:
+            rows.append(dict(ok=False, region=region, error=str(error)))
+    return dict(image_sha256=image_sha256, regions=rows)
 
 
 def compare_images(before_path, after_path, region=None):

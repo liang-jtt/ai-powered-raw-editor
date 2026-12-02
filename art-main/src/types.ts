@@ -56,6 +56,8 @@ export interface GenerationResult {
   pp3Path: string;
   processedImagePath: string;
   evaluationImagePath: string;
+  evaluationPreviewPath?: string;
+  evaluationReport?: import("./viewer/index.js").ViewerReport;
   generationIndex: number;
   success: boolean;
   requestPath?: string;

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { analyzeViewer } from "./viewer/index.js";
 
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
@@ -115,6 +116,7 @@ async function saveOutputRecord(
         timezone: "Asia/Shanghai",
         pp3: path.resolve(paths.pp3Path),
         image: options.pp3Only ? null : path.resolve(paths.imagePath),
+        viewer_report: options.pp3Only ? null : path.resolve(paths.imagePath + ".viewer.json"),
       },
       null,
       2,
@@ -251,6 +253,7 @@ async function processMultiGeneration(
       imagePath,
       options.verbose,
     );
+    await analyzeViewer(imagePath, [], result.bestResult.pp3Content);
   }
   await saveOutputRecord(
     inputPath,
@@ -313,6 +316,7 @@ async function processSingleGeneration(
     tiffCompression: options.compression,
     bitDepth: Number(options.bitDepth) as 8 | 16,
   });
+  await analyzeViewer(imagePath, [], pp3Content);
   await saveOutputRecord(inputPath, options, { pp3Path, imagePath });
 }
 
@@ -374,7 +378,7 @@ void yargs(hideBin(process.argv))
             "Output file path (defaults to input.pp3 or input_processed.jpg)",
           type: "string",
         })
-        .option("review", {type:"boolean", describe:"Adjust overall tone sequentially with up to 3 edits; --output sets a unique run folder prefix. Default output: selected PP3 and small JPEG."})
+        .option("review", {type:"boolean", describe:"Adjust overall tone sequentially with up to 5 edits; --output sets a unique run folder prefix. Default output: selected PP3 and small JPEG."})
         .option("full-size", {type:"boolean", describe:"Export one full-size winner JPEG in review mode"})
         .option("pp3-only", {
           describe: "Only generate PP3 file without processing the image",

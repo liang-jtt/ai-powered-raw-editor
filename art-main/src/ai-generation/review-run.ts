@@ -2,10 +2,11 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import spawn from "nano-spawn";
 import sharp from "sharp";
-import { generateText, type UserContent } from "ai";
+import { type UserContent } from "ai";
 import { z } from "zod";
 import { handleProviderSetup } from "../utils/ai-provider.js";
-import { analyzePreparedViewer, formatViewerForAI } from "../viewer/index.js";
+import { analyzePreparedViewer, analyzeViewer, formatViewerForAI, type ViewerReport } from "../viewer/index.js";
+import { generateWithRegionQueries, viewerRegionTools } from "../viewer/haze-tool.js";
 import { getToneReviewGuidance } from "../prompts-v2.js";
 import { splitPP3ContentBySections } from "../pp3-sections/section-parser.js";
 import { localGeometryProblem } from "../pp3-sections/local-adjustments.js";
@@ -13,9 +14,10 @@ import { applyAIResponse } from "./ai-processor.js";
 import { parseDirectSectionChanges } from "../pp3-parser.js";
 import { convertDngToImageWithPP3 } from "../raw-therapee-wrap.js";
 
+const editIds = ["A", "B", "C", "D", "E"] as const;
 const decisionSchema = z.object({
   action: z.enum(["keep", "edit"]),
-  base: z.enum(["original", "A", "B", "C"]),
+  base: z.enum(["original", ...editIds]),
   reason: z.string().trim().min(1),
   changes: z.string().optional(),
 });
@@ -24,7 +26,8 @@ interface Version {
   id: Id;
   profile: string;
   jpeg: string;
-  report: string;
+  report: ViewerReport;
+  alignedReference?: ViewerReport;
   note: string;
 }
 interface Options {
@@ -51,6 +54,8 @@ async function preview(
   id: Id,
   content: string | undefined,
   note: string,
+  reference?: ViewerReport,
+  aligned = false,
 ): Promise<Version> {
   const stem = path.join(options.directory, id);
   const profile = stem + ".pp3";
@@ -93,8 +98,9 @@ async function preview(
     .jpeg({ quality: 92 })
     .toBuffer();
   await fs.writeFile(jpeg, srgb);
-  const report = await analyzePreparedViewer(jpeg);
-  return { id, profile, jpeg, report: formatViewerForAI(report), note };
+  const report = await analyzePreparedViewer(jpeg, undefined, [], await fs.readFile(profile, "utf8"),
+    reference?.haze?.data?.version ?? reference?.color?.data?.image_sha256);
+  return { id, profile, jpeg, report, note, alignedReference: aligned ? reference : undefined };
 }
 
 export function parseReviewDecision(
@@ -135,7 +141,7 @@ export async function runReview(options: Options) {
   let stopReason = "";
   let failure: string | undefined;
   const guidance = getToneReviewGuidance(options.sections, options.referenceId);
-  for (const id of ["A", "B", "C"] as const) {
+  for (const id of editIds) {
     const stage = "tone-" + id;
     try {
       const instruction = [
@@ -147,7 +153,7 @@ export async function runReview(options: Options) {
       const previous = await fs.readFile(selected.profile, "utf8");
       const sections = splitPP3ContentBySections(previous, options.sections).includedSections;
       const label = [
-        selected.id, selected.note, selected.report, ...sections,
+        selected.id, selected.note, formatViewerForAI(selected.report), ...sections,
         localGeometryProblem(previous) ? "当前几何变换不支持局部编辑。" : "",
       ].join("\n");
       const content: Exclude<UserContent, string> = [
@@ -159,8 +165,9 @@ export async function runReview(options: Options) {
         path.join(dir, stage + ".request.txt"),
         [instruction, label].join("\n"),
       );
-      const response = await generateText({
+      const response = await generateWithRegionQueries({
         model,
+        ...viewerRegionTools(selected.report, selected.alignedReference),
         messages: [{ role: "user", content }],
         maxRetries: 0,
       });
@@ -198,9 +205,12 @@ export async function runReview(options: Options) {
             decision.reason +
             "\n实际参数变化：\n" +
             actual.join("\n"),
+          selected.report,
+          edits.every(edit => ["Exposure", "Luminance Curve", "White Balance", "Dehaze",
+            "Shadows & Highlights", "Vibrance"].includes(edit.sectionName)),
         );
       versions.push(selected);
-      if (id === "C") stopReason = "已完成三次修改，交付第三次渲染结果";
+      if (id === editIds[editIds.length - 1]) stopReason = `已完成 ${editIds.length} 次修改，交付最后一次渲染结果`;
     } catch (error) {
       failure = error instanceof Error ? error.message : String(error);
       stopReason = stage + " failed; kept " + selected.id;
@@ -209,8 +219,10 @@ export async function runReview(options: Options) {
   }
   await fs.copyFile(selected.profile, path.join(dir, "selected.pp3"));
   await fs.copyFile(selected.jpeg, path.join(dir, "selected-preview.jpg"));
+  await fs.writeFile(path.join(dir, "selected-preview.jpg.viewer.json"),
+    JSON.stringify({ ...selected.report, image_path: path.resolve(dir, "selected-preview.jpg") }, null, 2));
   if (!options.keepPreview) {
-    for (const id of ["original", "A", "B", "C"])
+    for (const id of ["original", ...editIds])
       await fs.rm(path.join(dir, id + ".jpg"), { force: true });
   }
   await fs.writeFile(
@@ -231,7 +243,7 @@ export async function runReview(options: Options) {
     ),
   );
   if (failure) console.warn("Review stopped early:", failure);
-  if (options.fullSize)
+  if (options.fullSize) {
     await convertDngToImageWithPP3({
       input: options.input,
       output: path.join(dir, "selected.jpg"),
@@ -240,6 +252,8 @@ export async function runReview(options: Options) {
       quality: options.quality,
       bitDepth: 8,
     });
+    await analyzeViewer(path.join(dir, "selected.jpg"), [], await fs.readFile(selected.profile, "utf8"));
+  }
   console.log("Selected", selected.id, "→", dir);
   if (failure) throw new Error(stopReason);
 }

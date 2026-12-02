@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def summarize_histogram(rgb):
+def gray_histogram(rgb):
     channels = rgb.transpose(2, 0, 1)
     red, green, blue = channels
     gray = np.rint(0.2126 * red + 0.7152 * green + 0.0722 * blue).astype(np.uint8)
@@ -17,9 +17,16 @@ def summarize_histogram(rgb):
         },
         'p0_5': float(dark),
         'p99_5': float(bright),
-        'channel_endpoint_counts': {
-            name: {'at_0': int(np.count_nonzero(channel == 0)),
-                   'at_255': int(np.count_nonzero(channel == 255))}
-            for name, channel in zip(('red', 'green', 'blue'), channels)
-        },
     }
+
+
+def endpoint_counts(rgb):
+    return {
+        name: {'at_0': int(np.count_nonzero(channel == 0)),
+               'at_255': int(np.count_nonzero(channel == 255))}
+        for name, channel in zip(('red', 'green', 'blue'), rgb.transpose(2, 0, 1))
+    }
+
+
+def summarize_histogram(rgb):
+    return {**gray_histogram(rgb), 'channel_endpoint_counts': endpoint_counts(rgb)}

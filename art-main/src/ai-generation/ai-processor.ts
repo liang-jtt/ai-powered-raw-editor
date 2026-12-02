@@ -1,5 +1,5 @@
 // AI processing functionality extracted from agent.ts
-import { generateText, LanguageModel } from "ai";
+import { LanguageModel, type ToolSet } from "ai";
 import fs from "node:fs";
 import { handleProviderSetup } from "../utils/ai-provider.js";
 import {
@@ -23,7 +23,8 @@ import {
 import { applySearchReplaceBlocks } from "../pp3-processing/search-replace.js";
 import { GenerationResult, PromptVersion } from "../types.js";
 import { localGeometryProblem } from "../pp3-sections/local-adjustments.js";
-import { analyzeViewer, formatViewerForAI } from "../viewer/index.js";
+import { analyzeViewer, formatViewerForAI, type ViewerReport } from "../viewer/index.js";
+import { generateWithRegionQueries, viewerRegionTools } from "../viewer/haze-tool.js";
 import {
   calculateHistogramFromBuffer,
   analyzeHistogram,
@@ -41,6 +42,7 @@ export async function generateAIResponse(
   providerName: string,
   verbose?: boolean,
   includeHistogramRecommendations = true,
+  viewer?: ViewerReport,
 ): Promise<string> {
   try {
     if (verbose) {
@@ -76,8 +78,9 @@ export async function generateAIResponse(
       ? `${extractedText}\n\n${histogramText}`
       : extractedText;
 
-    const response = await generateText({
+    const response = await generateWithRegionQueries({
       model: aiProvider,
+      ...viewerRegionTools(viewer),
       messages: [
         {
           role: "user",
@@ -154,10 +157,10 @@ export async function processAIGeneration({
     prompt,
     sections,
   });
-  const viewer = await analyzeViewer(previewPath);
+  const basePP3Content = await readBasePP3Content(basePP3Path, verbose);
+  const viewer = await analyzeViewer(previewPath, [], basePP3Content ?? undefined);
   const imageData = await readImageData(viewer.image_path, verbose);
   if (verbose) console.log(`Viewer report saved: ${previewPath}.viewer.json`);
-  const basePP3Content = await readBasePP3Content(basePP3Path, verbose);
 
   const { includedSections } = splitPP3ContentBySections(
     basePP3Content ?? "",
@@ -187,6 +190,7 @@ export async function processAIGeneration({
     providerName,
     verbose,
     false, // Viewer supplies measurements; built-in prompts now determine tonal adjustments.
+    viewer,
   );
 
   await fs.promises.writeFile(`${previewPath}.ai-response.txt`, responseText);
@@ -307,7 +311,7 @@ async function processGenerationResult(
   verbose: boolean,
 ): Promise<{ text: string; image: string } | null> {
   try {
-    const imageData = await fs.promises.readFile(result.evaluationImagePath);
+    const imageData = await fs.promises.readFile(result.evaluationPreviewPath ?? result.evaluationImagePath);
     const histogramText = await calculateHistogramText(
       imageData,
       displayIndex,
@@ -318,7 +322,8 @@ async function processGenerationResult(
       ? `\n\nGeneration ${String(displayIndex)}:\n${histogramText}`
       : `\n\nGeneration ${String(displayIndex)}:`;
 
-    return { text: generationText, image: imageData.toString("base64") };
+    const measurements = result.evaluationReport ? formatViewerForAI(result.evaluationReport) : "";
+    return { text: [generationText, measurements].filter(Boolean).join("\n"), image: imageData.toString("base64") };
   } catch (error) {
     const errorMessage =
       error instanceof Error
@@ -419,8 +424,15 @@ async function attemptEvaluationWithModel({
 
   try {
     const aiProvider = handleProviderSetup(providerName, model);
-    const response = await generateText({
+    const regionTools: ToolSet = {};
+    successfulResults.forEach((item, index) => {
+      const queries = viewerRegionTools(item.evaluationReport).tools;
+      if (queries?.queryHazeRegions) regionTools[`queryHazeGeneration${index + 1}`] = queries.queryHazeRegions;
+      if (queries && "queryColorRegions" in queries) regionTools[`queryColorGeneration${index + 1}`] = queries.queryColorRegions;
+    });
+    const response = await generateWithRegionQueries({
       model: aiProvider,
+      ...(Object.keys(regionTools).length ? { tools: regionTools } : {}),
       messages: [
         {
           role: "user",

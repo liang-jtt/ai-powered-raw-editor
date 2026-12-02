@@ -1,6 +1,7 @@
 // Generation helper functions extracted from agent.ts
 import path from "node:path";
 import fs from "node:fs";
+import { analyzeViewer } from "../viewer/index.js";
 import { convertDngToImageWithPP3 } from "../raw-therapee-wrap.js";
 import { processAIGeneration, evaluateGenerations } from "./ai-processor.js";
 import {
@@ -128,12 +129,15 @@ export async function generateSinglePP3Profile(
       format: previewFormat,
       quality: previewQuality,
     });
+    const evaluation = await analyzeViewer(evaluationImagePath, [], pp3Content);
 
     return {
       pp3Content,
       pp3Path,
       processedImagePath: "",
       evaluationImagePath,
+      evaluationPreviewPath: evaluation.image_path,
+      evaluationReport: evaluation,
       generationIndex: index,
       success: true,
       requestPath,
@@ -339,6 +343,7 @@ export async function generateMultiplePP3Profiles(
     tiffCompression,
     bitDepth,
   });
+  await analyzeViewer(finalOutputPath, [], winningGeneration.pp3Content);
 
   if (verbose) {
     console.log(`Final output image created at ${finalOutputPath}`);

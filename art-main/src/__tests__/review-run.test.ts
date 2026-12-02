@@ -68,10 +68,12 @@ function reply(action: string, base: string, changes?: string) {
   });
 }
 
-it("applies three successive edits and exports the third render", async () => {
+it("applies five successive edits and exports the fifth render", async () => {
   reply("edit", "original", "[Exposure]\nCompensation=0.3");
   reply("edit", "A", "[Exposure]\nCompensation=0.6");
   reply("edit", "B", "[Exposure]\nCompensation=0.9");
+  reply("edit", "C", "[Exposure]\nCompensation=1.2");
+  reply("edit", "D", "[Exposure]\nCompensation=1.5");
   await run();
   expect(
     ask.mock.calls.map(
@@ -80,13 +82,13 @@ it("applies three successive edits and exports the third render", async () => {
           (part: { type: string }) => part.type === "image",
         ).length,
     ),
-  ).toEqual([1, 1, 1]);
+  ).toEqual([1, 1, 1, 1, 1]);
   expect(JSON.stringify(ask.mock.calls[1][0].messages)).toContain(
     "Compensation=0.3",
   );
   const { record, files, profile } = await results();
-  expect(record.selected).toBe("C");
-  expect(profile).toContain("Compensation=0.9");
+  expect(record.selected).toBe("E");
+  expect(profile).toContain("Compensation=1.5");
   expect(files.filter((f) => f.endsWith(".jpg"))).toEqual([
     "selected-preview.jpg",
   ]);

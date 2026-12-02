@@ -9,7 +9,7 @@ vi.mock("../utils/image-processing.js", () => ({
 vi.mock("../viewer/index.js", () => ({
   analyzeViewer: vi.fn(async () => ({ image_path: "analysis.png" })),
   formatViewerForAI: vi.fn(
-    () => "VIEWER: lab_mean=[50,1,8]; scores_10.color=5.7",
+    () => "VIEWER: lab_mean=[50,1,8]",
   ),
 }));
 vi.mock("../file-operations/file-handlers.js", () => ({
@@ -55,7 +55,7 @@ describe("pre-edit viewer integration", () => {
     const text = JSON.stringify(request.messages);
     expect(text).toContain("摄影判断与基础显影");
     expect(text).not.toContain("不要强行大幅抬升高光或阴影");
-    expect(text).toContain("scores_10.color=5.7");
+    expect(text).toContain("lab_mean=[50,1,8]");
   });
   it.each([
     "default",
@@ -84,7 +84,7 @@ describe("pre-edit viewer integration", () => {
       expect(generateText).toHaveBeenCalledTimes(1);
       const request = vi.mocked(generateText).mock.calls[0][0];
       const text = JSON.stringify(request.messages);
-      expect(text).toContain("scores_10.color=5.7");
+      expect(text).toContain("lab_mean=[50,1,8]");
       expect(text).not.toContain("PROCESSING RECOMMENDATIONS");
       if (["default", "clear"].includes(preset))
         expect(text).not.toMatch(/preserve neutral|aggressiv|avoid.*warm/i);

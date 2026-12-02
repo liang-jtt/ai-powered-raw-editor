@@ -64,6 +64,24 @@ come from original image modification times, which are preserved on the copies.
 
 ## Artifacts
 
+### 空气透视测量
+
+独立的 `haze-inspector` 后端读取与 agent 一致的分析图。普通编辑、逐轮评审和多候选评选均接收本版报告；CLI 导出成片后也会保存对应报告。可用 `HAZE_INSPECTOR_PYTHON` 指定解释器，默认复用颜色测量的 Python 配置。依赖见 `haze-inspector/requirements.txt`，预览解码与同级 `color-inspector` 共享。
+
+报告的 `haze.data` 包含线性 RGB 大气光、估计透射率 P10/P50/P90、分析尺寸、算法配置和版本标识。版本绑定算法版本、像素内容、尺寸和可用的 PP3 内容摘要。数组保存在分析图同目录的 `.haze-maps/<version>.npy`，类型为 float32，按 `t[y,x]` 读取。新图重新估计，按版本查询复用已保存数组。模型只需在关注局部时请求矩形，名称可省略。无工具调用能力的模型仍可使用整图摘要。
+
+从项目根目录运行 `python haze-inspector/cli.py`，向标准输入传一个 JSON 对象。两种操作示例：
+
+```json
+{"operation":"analyze","image_path":"frame.jpg","regions":[{"x":10,"y":20,"width":60,"height":40}]}
+```
+
+```json
+{"operation":"query","store":".haze-maps","version":"替换为报告中的完整版本标识","regions":[{"x":10,"y":20,"width":60,"height":40}]}
+```
+
+追加查询只需数组即可返回透射率；同时提供同版 `image_path` 和 `image_sha256` 可获得区域 L*。viewer 的模型工具自动带上二者。逐轮评审对同构图、同尺寸且仅涉及已识别色调章节的相邻版本提供区域变化量。矩形越界只影响该选区。分析请求设 `diagnostic: true` 可输出灰度图，越亮表示估计雾影响越强。参数固定，当前使用强度 0.95、暗通道最高 0.1% 候选、随分辨率缩放的窗口和引导滤波；雪面、云层等亮物体会影响读数。
+
 - `*_preview.*.viewer.png`: orientation-corrected, max-edge 1600px, 8-bit sRGB PNG;
   this exact image goes to both measurement modules and the editing AI.
 - `*_preview.*.viewer.json`: measurements, ratings, execution status.

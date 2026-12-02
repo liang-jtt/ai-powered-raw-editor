@@ -19,6 +19,10 @@ vi.mock("../file-operations/file-handlers.js", () => ({
 vi.mock("../raw-therapee-wrap.js", () => ({
   convertDngToImageWithPP3: vi.fn(async () => {}),
 }));
+vi.mock("../viewer/index.js", () => ({
+  analyzeViewer: vi.fn(async (image_path: string) => ({ image_path })),
+  formatViewerForAI: vi.fn(() => "viewer report"),
+}));
 vi.mock("../ai-generation/ai-processor.js", () => ({
   processAIGeneration: vi.fn(async () => "[Exposure]\nCompensation=0.3\n"),
   evaluateGenerations: vi.fn(async (results) => ({
